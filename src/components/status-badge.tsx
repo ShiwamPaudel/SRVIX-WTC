@@ -1,13 +1,12 @@
-import { Badge } from "@/components/ui/badge";
+import { StatusDot } from "@/components/page";
 import type { ContractType, TicketStatus } from "@/types/service";
 
 export function StatusBadge({ status }: { status: TicketStatus | string }) {
   const normalized = status === "Closed" || status === "Resolved" || status === "Done" ? "Closed" : "Pending";
-  const variant = normalized === "Closed" ? "green" : "amber";
-  return <Badge variant={variant}>{status === "Done" ? "Done" : normalized}</Badge>;
+  return <StatusDot tone={normalized === "Closed" ? "green" : "amber"}>{status === "Done" ? "Done" : normalized}</StatusDot>;
 }
 
 export function ContractBadge({ contract }: { contract: ContractType | string }) {
-  const variant = contract.includes("Warranty") ? "green" : contract.includes("AMC") || contract === "CMC" ? "blue" : "slate";
-  return <Badge variant={variant}>{contract}</Badge>;
+  const tone = contract === "Out of Warranty" ? "grey" : contract.includes("Warranty") ? "green" : contract ? "teal" : "grey";
+  return <StatusDot tone={tone}>{contract}</StatusDot>;
 }
