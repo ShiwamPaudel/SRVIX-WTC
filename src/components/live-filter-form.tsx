@@ -75,12 +75,12 @@ export function LiveFilterForm({
         {children}
       </form>
       {busy ? (
-        <div className="grid gap-2 rounded-md border border-sky-100 bg-white p-3 shadow-sm" role="status" aria-live="polite">
+        <div className="grid gap-2 rounded-lg border border-line bg-surface p-3" role="status" aria-live="polite">
           <div className="flex items-center gap-2">
-            <Skeleton className="h-3 w-24 bg-sky-100" />
-            <Skeleton className="h-3 flex-1 bg-sky-100" />
+            <Skeleton className="h-3 w-24 bg-raised" />
+            <Skeleton className="h-3 flex-1 bg-raised" />
           </div>
-          <Skeleton className="h-2 w-full bg-sky-100" />
+          <Skeleton className="h-2 w-full bg-raised" />
         </div>
       ) : null}
     </div>

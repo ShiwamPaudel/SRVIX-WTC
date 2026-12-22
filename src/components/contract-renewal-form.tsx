@@ -58,7 +58,7 @@ export function ContractRenewalForm({ customers, machines }: { customers: Custom
   return (
     <form action={submit} className="grid gap-4 lg:grid-cols-2">
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Institution</span>
+        <span className="text-sm font-medium text-fg-2">Institution</span>
         <SelectNative
           value={customerId}
           onChange={(event) => {
@@ -76,7 +76,7 @@ export function ContractRenewalForm({ customers, machines }: { customers: Custom
         </SelectNative>
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Machine</span>
+        <span className="text-sm font-medium text-fg-2">Machine</span>
         <SelectNative value={machineId} onChange={(event) => setMachineId(event.target.value)} aria-label="Machine">
           <option value="">Select machine</option>
           {customerMachines.map((machine) => (
@@ -87,7 +87,7 @@ export function ContractRenewalForm({ customers, machines }: { customers: Custom
         </SelectNative>
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Contract type</span>
+        <span className="text-sm font-medium text-fg-2">Contract type</span>
         <SelectNative name="contractType" defaultValue="AMC" aria-label="Contract type">
           <option value="AMC">AMC</option>
           <option value="CMC">CMC</option>
@@ -95,19 +95,19 @@ export function ContractRenewalForm({ customers, machines }: { customers: Custom
         </SelectNative>
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Renewal years</span>
+        <span className="text-sm font-medium text-fg-2">Renewal years</span>
         <Input name="renewalYears" type="number" min="1" step="1" defaultValue="1" aria-label="Renewal years" />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Contract start</span>
+        <span className="text-sm font-medium text-fg-2">Contract start</span>
         <Input name="contractStart" type="date" defaultValue={new Date().toISOString().slice(0, 10)} aria-label="Contract start" />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">PMS interval days</span>
+        <span className="text-sm font-medium text-fg-2">PMS interval days</span>
         <Input name="pmsIntervalDays" type="number" min="1" step="1" value={defaultInterval} readOnly aria-label="PMS interval days" />
       </label>
       <label className="space-y-2 lg:col-span-2">
-        <span className="text-sm font-medium text-slate-700">Remarks</span>
+        <span className="text-sm font-medium text-fg-2">Remarks</span>
         <Input name="remarks" placeholder="Remarks or reagent rental terms" aria-label="Remarks" />
       </label>
       <div className="flex justify-end lg:col-span-2">

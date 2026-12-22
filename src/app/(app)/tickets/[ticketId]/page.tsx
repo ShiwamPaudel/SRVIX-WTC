@@ -66,8 +66,8 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-sky-700">{formatDate(ticket.TicketDate)}</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">{ticket.TicketTitle}</h1>
+          <p className="text-sm font-medium text-brand">{formatDate(ticket.TicketDate)}</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">{ticket.TicketTitle}</h1>
           <div className="mt-2 flex flex-wrap gap-2">
             <StatusBadge status={ticket.TicketStatus} />
             <ContractBadge contract={ticket.ContractType} />
@@ -98,16 +98,16 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
               <Info label="Service type" value={ticket.ServiceType} />
               {ticket.PMSID ? <Info label="PMS number" value={ticket.PMSNumber ? `PMS No. ${ticket.PMSNumber}` : ticket.PMSID} /> : null}
               <div className="md:col-span-2">
-                <p className="text-sm font-medium text-slate-500">Problem</p>
-                <p className="mt-1 text-sm leading-6 text-slate-800">{ticket.ProblemDescription}</p>
+                <p className="text-sm font-medium text-fg-3">Problem</p>
+                <p className="mt-1 text-sm leading-6 text-fg">{ticket.ProblemDescription}</p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-sm font-medium text-slate-500">Engineer remarks</p>
-                <p className="mt-1 text-sm leading-6 text-slate-800">{ticket.EngineerRemarks || "No engineer remarks yet."}</p>
+                <p className="text-sm font-medium text-fg-3">Engineer remarks</p>
+                <p className="mt-1 text-sm leading-6 text-fg">{ticket.EngineerRemarks || "No engineer remarks yet."}</p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-sm font-medium text-slate-500">Resolution</p>
-                <p className="mt-1 text-sm leading-6 text-slate-800">{ticket.Resolution || "Resolution pending."}</p>
+                <p className="text-sm font-medium text-fg-3">Resolution</p>
+                <p className="mt-1 text-sm leading-6 text-fg">{ticket.Resolution || "Resolution pending."}</p>
               </div>
             </CardContent>
           </Card>
@@ -177,12 +177,12 @@ function MachineDetails({
         <CardTitle>Machine Details</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="rounded-md bg-slate-50 p-3">
+        <div className="rounded-lg bg-raised p-3">
           <div className="flex items-start gap-3">
-            <Cpu className="mt-0.5 size-5 text-sky-600" />
+            <Cpu className="mt-0.5 size-5 text-brand" />
             <div>
-              <p className="font-semibold text-slate-950">{machineName || "Machine not linked"}</p>
-              <p className="text-sm text-slate-500">Serial {serialNumber || "not set"}</p>
+              <p className="font-medium text-fg">{machineName || "Machine not linked"}</p>
+              <p className="text-sm text-fg-3">Serial {serialNumber || "not set"}</p>
             </div>
           </div>
         </div>
@@ -196,40 +196,40 @@ function MachineDetails({
             value={`${formatDate(nextPms)}${upcomingPmsStatus ? ` - ${upcomingPmsStatus}` : ""}`}
           />
         </div>
-        <div className="rounded-md border border-slate-200 p-3">
-          <p className="text-sm font-semibold text-slate-950">{openTicketCount} open tickets on this machine</p>
+        <div className="rounded-lg border border-line p-3">
+          <p className="text-sm font-medium text-fg">{openTicketCount} open tickets on this machine</p>
           <div className="mt-3 space-y-2">
             {recentTickets.map((item) => (
               <Link
                 key={item.TicketID}
                 href={`/tickets/${item.TicketID}`}
-                className="block rounded-md bg-slate-50 px-3 py-2 text-sm transition hover:bg-sky-50"
+                className="block rounded-lg bg-raised px-3 py-2 text-sm transition hover:bg-raised"
               >
-                <span className="font-medium text-slate-900">{item.TicketTitle}</span>
-                <span className="mt-0.5 block text-xs text-slate-500">
+                <span className="font-medium text-fg">{item.TicketTitle}</span>
+                <span className="mt-0.5 block text-xs text-fg-3">
                   {item.TicketStatus} - {formatDate(item.TicketDate || item.Date)}
                 </span>
               </Link>
             ))}
-            {!recentTickets.length ? <p className="text-sm text-slate-500">No previous ticket history for this machine.</p> : null}
+            {!recentTickets.length ? <p className="text-sm text-fg-3">No previous ticket history for this machine.</p> : null}
           </div>
         </div>
-        <div className="rounded-md border border-slate-200 p-3">
-          <p className="text-sm font-semibold text-slate-950">Imported previous records</p>
+        <div className="rounded-lg border border-line p-3">
+          <p className="text-sm font-medium text-fg">Imported previous records</p>
           <div className="mt-3 space-y-2">
             {recentPreviousRecords.map((item) => (
-              <div key={`${item.ticket_id}-${item.date}-${item.title}`} className="rounded-md bg-slate-50 px-3 py-2 text-sm">
-                <span className="font-medium text-slate-900">
+              <div key={`${item.ticket_id}-${item.date}-${item.title}`} className="rounded-lg bg-raised px-3 py-2 text-sm">
+                <span className="font-medium text-fg">
                   {formatDate(item.date)} - {item.title || item.tasks_classification || "Previous visit"}
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-500">
+                <span className="mt-0.5 block text-xs text-fg-3">
                   {[item.ticket_id, item.assigned_to, item.assisted_by && item.assisted_by !== "N/A" ? `Assisted by ${item.assisted_by}` : ""]
                     .filter(Boolean)
                     .join(" - ")}
                 </span>
               </div>
             ))}
-            {!recentPreviousRecords.length ? <p className="text-sm text-slate-500">No imported previous records for this machine.</p> : null}
+            {!recentPreviousRecords.length ? <p className="text-sm text-fg-3">No imported previous records for this machine.</p> : null}
           </div>
         </div>
       </CardContent>
@@ -239,12 +239,12 @@ function MachineDetails({
 
 function Insight({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2">
-      <span className="flex items-center gap-2 text-slate-500">
+    <div className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
+      <span className="flex items-center gap-2 text-fg-3">
         {icon}
         {label}
       </span>
-      <span className="text-right font-medium text-slate-950">{value}</span>
+      <span className="text-right font-medium text-fg">{value}</span>
     </div>
   );
 }
@@ -252,8 +252,8 @@ function Insight({ icon, label, value }: { icon: ReactNode; label: string; value
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-sm text-slate-900">{value}</p>
+      <p className="text-sm font-medium text-fg-3">{label}</p>
+      <p className="mt-1 text-sm text-fg">{value}</p>
     </div>
   );
 }

@@ -84,8 +84,8 @@ export default async function ContractsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#12384f]">Contracts</h1>
-          <p className="text-sm text-slate-500">Track machines whose warranty or contract has expired, or will expire in the next 30 days.</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Contracts</h1>
+          <p className="text-sm text-fg-3">Track machines whose warranty or contract has expired, or will expire in the next 30 days.</p>
         </div>
         <Button asChild>
           <Link href="/contracts/new">
@@ -126,23 +126,23 @@ function ContractList({
       </CardHeader>
       <CardContent className="space-y-3">
         {rows.map((row) => (
-          <div key={row.machine.MachineID} className="grid gap-3 rounded-md border border-slate-200 p-3 md:grid-cols-[1fr_180px_160px] md:items-center">
+          <div key={row.machine.MachineID} className="grid gap-3 rounded-lg border border-line p-3 md:grid-cols-[1fr_180px_160px] md:items-center">
             <div>
-              <p className="font-semibold text-slate-950">{row.customerName}</p>
-              <p className="text-sm text-slate-600">
+              <p className="font-medium text-fg">{row.customerName}</p>
+              <p className="text-sm text-fg-2">
                 {[row.machine.Model, row.machine.SerialNumber, row.machine.Department].filter(Boolean).join(" - ")}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase text-slate-500">Expired / Expires</p>
-              <p className="text-sm font-semibold text-slate-950">{formatDate(row.expiryLabel)}</p>
+              <p className="text-xs font-medium uppercase text-fg-3">Expired / Expires</p>
+              <p className="text-sm font-medium text-fg">{formatDate(row.expiryLabel)}</p>
             </div>
             <div className="flex justify-start md:justify-end">
               <Badge variant={tone}>{row.contractType}</Badge>
             </div>
           </div>
         ))}
-        {!rows.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">{empty}</p> : null}
+        {!rows.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">{empty}</p> : null}
       </CardContent>
     </Card>
   );
@@ -160,20 +160,20 @@ function Metric({
   tone: "amber" | "green" | "rose";
 }) {
   const classes = {
-    amber: "bg-amber-50 text-amber-700",
-    green: "bg-emerald-50 text-emerald-700",
-    rose: "bg-rose-50 text-rose-700",
+    amber: "bg-warning/10 text-warning",
+    green: "bg-positive/10 text-positive",
+    rose: "bg-negative/10 text-negative",
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-slate-500">{title}</p>
-        <span className={`grid size-9 place-items-center rounded-md ${classes[tone]}`}>
+        <p className="text-sm text-fg-3">{title}</p>
+        <span className={`grid size-9 place-items-center rounded-lg ${classes[tone]}`}>
           <Icon className="size-5" />
         </span>
       </div>
-      <p className="mt-2 text-2xl font-semibold text-slate-950">{value}</p>
+      <p className="mt-2 text-2xl font-medium text-fg">{value}</p>
     </div>
   );
 }

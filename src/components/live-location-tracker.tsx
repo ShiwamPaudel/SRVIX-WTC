@@ -65,16 +65,16 @@ export function LiveLocationTracker({ engineerId }: { engineerId?: string }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-base font-semibold text-[#12384f]">Location Check In</p>
-        <div className="grid grid-cols-2 rounded-md border border-slate-200 bg-slate-50 p-1" role="group" aria-label="Location status">
+        <p className="text-base font-medium text-fg">Location Check In</p>
+        <div className="grid grid-cols-2 rounded-lg border border-line bg-raised p-1" role="group" aria-label="Location status">
           {(["In", "Out"] as const).map((status) => (
             <button
               key={status}
               type="button"
               onClick={() => setLocationStatus(status)}
               className={cn(
-                "h-8 min-w-14 rounded px-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500",
-                locationStatus === status ? "bg-[#087fb6] text-white shadow-sm" : "text-slate-600 hover:bg-white hover:text-[#12384f]",
+                "h-8 min-w-14 rounded px-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                locationStatus === status ? "bg-brand text-white" : "text-fg-2 hover:bg-surface hover:text-fg",
               )}
               aria-pressed={locationStatus === status}
             >

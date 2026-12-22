@@ -137,11 +137,11 @@ export function PushNotificationToggle() {
   }
 
   return (
-    <div className="rounded-md border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[#12384f]">Push notifications</p>
-          <p className="mt-1 text-sm text-slate-500">{enabled ? "Enabled on this device." : "Enable this device for SRVIX alerts."}</p>
+          <p className="text-sm font-medium text-fg">Push notifications</p>
+          <p className="mt-1 text-sm text-fg-3">{enabled ? "Enabled on this device." : "Enable this device for SRVIX alerts."}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {enabled ? (
@@ -156,7 +156,7 @@ export function PushNotificationToggle() {
           </Button>
         </div>
       </div>
-      {!supported && supportMessage ? <p className="mt-3 text-sm text-amber-700">{supportMessage}</p> : null}
+      {!supported && supportMessage ? <p className="mt-3 text-sm text-warning">{supportMessage}</p> : null}
     </div>
   );
 }

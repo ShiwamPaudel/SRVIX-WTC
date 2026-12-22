@@ -44,21 +44,21 @@ export function DeviceModelForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm lg:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Brand name</span>
+        <span className="text-sm font-medium text-fg-2">Brand name</span>
         <Input name="BrandName" required />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Model</span>
+        <span className="text-sm font-medium text-fg-2">Model</span>
         <Input name="Model" required />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">PMS frequency in days</span>
+        <span className="text-sm font-medium text-fg-2">PMS frequency in days</span>
         <Input name="PMSFrequency" type="number" min="1" required />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Image URL</span>
+        <span className="text-sm font-medium text-fg-2">Image URL</span>
         <Input name="ImageURL" placeholder="Optional public image URL" />
       </label>
       <div className="flex justify-end lg:col-span-2">

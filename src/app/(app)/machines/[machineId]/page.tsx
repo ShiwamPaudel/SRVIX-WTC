@@ -23,7 +23,7 @@ function MachinePhoto({ machine }: { machine: Machine }) {
   }
 
   return (
-    <div className="grid h-full min-h-56 place-items-center bg-slate-100 text-slate-400">
+    <div className="grid h-full min-h-56 place-items-center bg-raised text-fg-3">
       <div className="text-center">
         <ImageIcon className="mx-auto size-10" />
         <p className="mt-2 text-sm font-medium">No machine photo</p>
@@ -76,11 +76,11 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[#0077b6]">{customer?.HospitalName || machine.NameOfCustomer || "Customer not linked"}</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#12384f]">
+          <p className="text-sm font-medium text-brand">{customer?.HospitalName || machine.NameOfCustomer || "Customer not linked"}</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">
             {[machine.Brand, machine.Model].filter(Boolean).join(" ") || machine.DeviceName || "Machine"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">{[machine.SerialNumber, machine.Department].filter(Boolean).join(" - ")}</p>
+          <p className="mt-1 text-sm text-fg-3">{[machine.SerialNumber, machine.Department].filter(Boolean).join(" - ")}</p>
         </div>
         <div className="flex gap-2">
           <BackButton fallback="/machines" />
@@ -122,7 +122,7 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
             <Info label="Installation date" value={formatDate(machine.InstallationDate)} />
             <Info label="Warranty expiry" value={formatDate(machine.WarrantyExpiry)} />
             <div>
-              <p className="text-sm font-medium text-slate-500">Current contract</p>
+              <p className="text-sm font-medium text-fg-3">Current contract</p>
               <div className="mt-1">
                 <ContractBadge contract={machine.ContractType || "Not set"} />
               </div>
@@ -143,7 +143,7 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
           <CardHeader className="gap-3 sm:flex sm:flex-row sm:items-start sm:justify-between">
             <div>
               <CardTitle>Service Center</CardTitle>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-fg-3">
                 Received {formatDateTime(openMovement.ReceivedAt)} from {openMovement.FromCustomerName || machine.NameOfCustomer || "customer not linked"}
                 {openMovement.FromDepartment ? ` - ${openMovement.FromDepartment}` : ""}
               </p>
@@ -163,19 +163,19 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
               <ServiceCenterTaskForm movementId={openMovement.MovementID} installationId={openMovement.InstallationID} />
             ) : null}
             {movementTasks.map((task) => (
-              <div key={task.TaskID} className="grid gap-2 rounded-md border border-slate-200 p-3 md:grid-cols-[1fr_170px_110px] md:items-center">
+              <div key={task.TaskID} className="grid gap-2 rounded-lg border border-line p-3 md:grid-cols-[1fr_170px_110px] md:items-center">
                 <div>
-                  <p className="font-semibold text-[#12384f]">{task.Title}</p>
-                  <p className="text-sm text-slate-500">{task.ClosedRemarks || task.Remarks || "No notes"}</p>
+                  <p className="font-medium text-fg">{task.Title}</p>
+                  <p className="text-sm text-fg-3">{task.ClosedRemarks || task.Remarks || "No notes"}</p>
                 </div>
-                <p className="text-sm text-slate-600">{task.EngineerName || task.EngineerID}</p>
+                <p className="text-sm text-fg-2">{task.EngineerName || task.EngineerID}</p>
                 <div className="md:text-right">
                   <Badge variant={task.Status === "Closed" ? "green" : "amber"}>{task.Status}</Badge>
                 </div>
               </div>
             ))}
             {!movementTasks.length ? (
-              <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No service center tasks logged for this machine yet.</p>
+              <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No service center tasks logged for this machine yet.</p>
             ) : null}
           </CardContent>
         </Card>
@@ -185,25 +185,25 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
         <CardHeader><CardTitle>Ticket History</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {machineTickets.map((ticket) => {
-            const className = "grid gap-3 rounded-md border border-slate-200 p-3 md:grid-cols-[1fr_140px_120px] md:items-center";
+            const className = "grid gap-3 rounded-lg border border-line p-3 md:grid-cols-[1fr_140px_120px] md:items-center";
             const content = (
               <>
               <div>
-                <p className="font-semibold text-[#12384f]">{ticket.TicketTitle}</p>
-                <p className="text-sm text-slate-500">{ticket.ServiceType}</p>
+                <p className="font-medium text-fg">{ticket.TicketTitle}</p>
+                <p className="text-sm text-fg-3">{ticket.ServiceType}</p>
               </div>
-              <p className="text-sm text-slate-600">{formatDate(ticket.TicketDate || ticket.Date)}</p>
+              <p className="text-sm text-fg-2">{formatDate(ticket.TicketDate || ticket.Date)}</p>
               <div className="md:text-right"><StatusBadge status={ticket.TicketStatus} /></div>
               </>
             );
 
             return (
-              <Link key={ticket.TicketID} href={`/tickets/${ticket.TicketID}`} className={`${className} transition hover:border-[#38b6ff]/40 hover:bg-[#f4fbff]`}>
+              <Link key={ticket.TicketID} href={`/tickets/${ticket.TicketID}`} className={`${className} transition hover:border-brand/40 hover:bg-raised`}>
                 {content}
               </Link>
             );
           })}
-          {!machineTickets.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No tickets found for this machine.</p> : null}
+          {!machineTickets.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No tickets found for this machine.</p> : null}
         </CardContent>
       </Card>
 
@@ -211,26 +211,26 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
         <CardHeader><CardTitle>Previous Records</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {machinePreviousRecords.map((record) => (
-            <div key={`${record.ticket_id}-${record.date}-${record.title}`} className="rounded-md border border-slate-200 p-3">
+            <div key={`${record.ticket_id}-${record.date}-${record.title}`} className="rounded-lg border border-line p-3">
               <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
                 <div>
-                  <p className="font-semibold text-[#12384f]">
+                  <p className="font-medium text-fg">
                     {formatDate(record.date)} - {record.title || record.tasks_classification || "Previous visit"} - {record.ticket_id}
                   </p>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-fg-3">
                     {[record.tasks_classification, record.device].filter(Boolean).join(" - ")}
                   </p>
                 </div>
-                <p className="text-sm font-medium text-slate-600 md:text-right">
+                <p className="text-sm font-medium text-fg-2 md:text-right">
                   {[record.assigned_to, record.assisted_by && record.assisted_by !== "N/A" ? `Assisted by ${record.assisted_by}` : ""]
                     .filter(Boolean)
                     .join(" - ")}
                 </p>
               </div>
-              {record.description ? <p className="mt-3 text-sm leading-6 text-slate-700">{record.description}</p> : null}
+              {record.description ? <p className="mt-3 text-sm leading-6 text-fg-2">{record.description}</p> : null}
             </div>
           ))}
-          {!machinePreviousRecords.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No previous records found for this machine.</p> : null}
+          {!machinePreviousRecords.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No previous records found for this machine.</p> : null}
         </CardContent>
       </Card>
 
@@ -239,18 +239,18 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
           <CardHeader><CardTitle>PMS History</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             {machinePms.map((pms, index) => (
-              <div key={pms.PMSID} className="grid gap-3 rounded-md border border-slate-200 p-3 md:grid-cols-[1fr_130px_120px] md:items-center">
+              <div key={pms.PMSID} className="grid gap-3 rounded-lg border border-line p-3 md:grid-cols-[1fr_130px_120px] md:items-center">
                 <div>
-                  <p className="font-semibold text-[#12384f]">PMS No. {pms.PMSNumber || index + 1}</p>
-                  <p className="text-sm text-slate-500">{pms.Remarks || "Scheduled PMS"}</p>
+                  <p className="font-medium text-fg">PMS No. {pms.PMSNumber || index + 1}</p>
+                  <p className="text-sm text-fg-3">{pms.Remarks || "Scheduled PMS"}</p>
                 </div>
-                <p className="text-sm text-slate-600">{formatDate(pms.DueDate)}</p>
+                <p className="text-sm text-fg-2">{formatDate(pms.DueDate)}</p>
                 <div className="md:text-right">
                   <Badge variant={pms.Status === "Completed" ? "green" : "amber"}>{pms.Status === "Completed" ? "Done" : pms.Status}</Badge>
                 </div>
               </div>
             ))}
-            {!machinePms.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No PMS history found.</p> : null}
+            {!machinePms.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No PMS history found.</p> : null}
           </CardContent>
         </Card>
 
@@ -261,21 +261,21 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
               const status = contractLifecycleStatus(contract);
 
               return (
-                <div key={contract.ContractID} className="rounded-md border border-slate-200 p-3">
+                <div key={contract.ContractID} className="rounded-lg border border-line p-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-[#12384f]">{contract.ContractType}</p>
-                      <p className="text-sm text-slate-500">{contract.Remarks || "No remarks"}</p>
+                      <p className="font-medium text-fg">{contract.ContractType}</p>
+                      <p className="text-sm text-fg-3">{contract.Remarks || "No remarks"}</p>
                     </div>
                     <Badge variant={status === "Active" ? "green" : "slate"}>{status}</Badge>
                   </div>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-fg-2">
                     {formatDate(contract.ContractStart)} to {formatDate(contract.ContractEnd)}
                   </p>
                 </div>
               );
             })}
-            {!machineContracts.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No contract history found.</p> : null}
+            {!machineContracts.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No contract history found.</p> : null}
           </CardContent>
         </Card>
       </div>
@@ -286,22 +286,22 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-[#12384f]">{value}</p>
+      <p className="text-sm font-medium text-fg-3">{label}</p>
+      <p className="mt-1 text-sm font-medium text-fg">{value}</p>
     </div>
   );
 }
 
 function Metric({ title, value, icon: Icon }: { title: string; value: number; icon: typeof Wrench }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-slate-500">{title}</p>
-        <span className="grid size-9 place-items-center rounded-md bg-[#e8f7ff] text-[#0077b6]">
+        <p className="text-sm text-fg-3">{title}</p>
+        <span className="grid size-9 place-items-center rounded-lg bg-raised text-brand">
           <Icon className="size-5" />
         </span>
       </div>
-      <p className="mt-2 text-2xl font-semibold text-[#12384f]">{value}</p>
+      <p className="mt-2 text-2xl font-medium text-fg">{value}</p>
     </div>
   );
 }

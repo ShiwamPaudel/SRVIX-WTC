@@ -28,8 +28,8 @@ export default async function PlannerPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Planner</h1>
-          <p className="text-sm text-slate-500">Weekly plans, monthly PMS, tickets, and regular customer visits.</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Planner</h1>
+          <p className="text-sm text-fg-3">Weekly plans, monthly PMS, tickets, and regular customer visits.</p>
         </div>
       </div>
       <PlannerCalendar

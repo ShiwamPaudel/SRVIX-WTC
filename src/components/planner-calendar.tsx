@@ -343,7 +343,7 @@ export function PlannerCalendar({
           <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Calendar Planner</CardTitle>
-              <p className="text-sm text-slate-500">{new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(month)}</p>
+              <p className="text-sm text-fg-3">{new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(month)}</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {canAdmin ? (
@@ -368,9 +368,9 @@ export function PlannerCalendar({
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-7 border-l border-t border-slate-200 text-center text-xs font-semibold uppercase text-slate-500">
+            <div className="grid grid-cols-7 border-l border-t border-line text-center text-xs font-medium uppercase text-fg-3">
               {weekDays.map((day, index) => (
-                <div key={day} className={cn("border-b border-r border-slate-200 bg-slate-50 px-2 py-2", (index === 0 || index === 6) && "bg-rose-50/70 text-rose-700")}>
+                <div key={day} className={cn("border-b border-r border-line bg-raised px-2 py-2", (index === 0 || index === 6) && "bg-negative/10 text-negative")}>
                   {day}
                 </div>
               ))}
@@ -386,20 +386,20 @@ export function PlannerCalendar({
                     type="button"
                     onClick={() => setSelectedDate(key)}
                     className={cn(
-                      "min-h-28 border-b border-r border-slate-200 bg-white p-2 text-left align-top transition hover:bg-[#f4fbff]",
-                      isWeekend && "bg-rose-50/30 hover:bg-rose-50/50",
-                      !isCurrentMonth && "bg-slate-50 text-slate-400",
-                      isSelected && "ring-2 ring-inset ring-sky-400",
+                      "min-h-28 border-b border-r border-line bg-surface p-2 text-left align-top transition hover:bg-raised",
+                      isWeekend && "bg-negative/5 hover:bg-negative/5",
+                      !isCurrentMonth && "bg-raised text-fg-3",
+                      isSelected && "ring-2 ring-inset ring-brand",
                     )}
                   >
-                    <span className="text-sm font-semibold">{date.getDate()}</span>
+                    <span className="text-sm font-medium">{date.getDate()}</span>
                     <div className="mt-2 space-y-1">
                       {dayEvents.slice(0, 3).map((event) => (
-                        <span key={event.id} className="block truncate rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700">
+                        <span key={event.id} className="block truncate rounded-lg bg-raised px-2 py-1 text-[11px] font-medium text-fg-2">
                           {event.title} - {customerById.get(event.customerId)?.HospitalName ?? "Customer"}
                         </span>
                       ))}
-                      {dayEvents.length > 3 ? <span className="block text-[11px] font-semibold text-slate-500">+{dayEvents.length - 3} more</span> : null}
+                      {dayEvents.length > 3 ? <span className="block text-[11px] font-medium text-fg-3">+{dayEvents.length - 3} more</span> : null}
                     </div>
                   </button>
                 );
@@ -437,9 +437,9 @@ export function PlannerCalendar({
                   Add
                 </Button>
               </div>
-              <div className="overflow-hidden rounded-md border border-slate-200">
+              <div className="overflow-hidden rounded-lg border border-line">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                  <thead className="bg-raised text-xs uppercase text-fg-3">
                     <tr>
                       <th className="px-3 py-2">Name of Customer</th>
                       <th className="px-3 py-2">Visit Frequency</th>
@@ -448,9 +448,9 @@ export function PlannerCalendar({
                   </thead>
                   <tbody>
                     {visitRules.map((rule) => (
-                      <tr key={rule.RuleID} className="border-t border-slate-100">
-                        <td className="px-3 py-2 font-medium text-slate-900">{customerById.get(rule.CustomerID)?.HospitalName ?? "Customer not linked"}</td>
-                        <td className="px-3 py-2 text-slate-600">
+                      <tr key={rule.RuleID} className="border-t border-line">
+                        <td className="px-3 py-2 font-medium text-fg">{customerById.get(rule.CustomerID)?.HospitalName ?? "Customer not linked"}</td>
+                        <td className="px-3 py-2 text-fg-2">
                           {editingRuleId === rule.RuleID ? (
                             <Input
                               type="number"
@@ -494,7 +494,7 @@ export function PlannerCalendar({
                     ))}
                     {!visitRules.length ? (
                       <tr>
-                        <td colSpan={3} className="px-3 py-6 text-center text-sm text-slate-500">
+                        <td colSpan={3} className="px-3 py-6 text-center text-sm text-fg-3">
                           No regular visit rules yet.
                         </td>
                       </tr>
@@ -514,12 +514,12 @@ export function PlannerCalendar({
           </CardHeader>
           <CardContent className="space-y-3">
             {selectedEvents.map((event) => (
-              <div key={event.id} className="rounded-md border border-slate-200 p-3">
+              <div key={event.id} className="rounded-lg border border-line p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <Badge variant={eventVariant(event.type, event.status)}>{event.type}</Badge>
-                    <p className="mt-2 font-semibold text-slate-950">{customerById.get(event.customerId)?.HospitalName ?? "Customer not linked"}</p>
-                    <p className="text-sm text-slate-500">{event.detail}</p>
+                    <p className="mt-2 font-medium text-fg">{customerById.get(event.customerId)?.HospitalName ?? "Customer not linked"}</p>
+                    <p className="text-sm text-fg-3">{event.detail}</p>
                   </div>
                   {event.ticketId ? (
                     <Button asChild variant="secondary" size="sm">
@@ -550,7 +550,7 @@ export function PlannerCalendar({
                 </div>
               </div>
             ))}
-            {!selectedEvents.length ? <p className="rounded-md bg-slate-50 p-3 text-sm text-slate-500">No planner tasks on this date.</p> : null}
+            {!selectedEvents.length ? <p className="rounded-lg bg-raised p-3 text-sm text-fg-3">No planner tasks on this date.</p> : null}
           </CardContent>
         </Card>
 
@@ -606,21 +606,21 @@ export function PlannerCalendar({
             <CardTitle>Month Load</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-2 text-sm">
-            <div className="rounded-md bg-slate-50 p-3">
-              <p className="text-slate-500">PMS</p>
-              <p className="text-xl font-semibold text-slate-950">{events.filter((event) => event.type === "PMS").length}</p>
+            <div className="rounded-lg bg-raised p-3">
+              <p className="text-fg-3">PMS</p>
+              <p className="text-xl font-medium text-fg">{events.filter((event) => event.type === "PMS").length}</p>
             </div>
-            <div className="rounded-md bg-slate-50 p-3">
-              <p className="text-slate-500">General</p>
-              <p className="text-xl font-semibold text-slate-950">{events.filter((event) => event.type === "General Visit").length}</p>
+            <div className="rounded-lg bg-raised p-3">
+              <p className="text-fg-3">General</p>
+              <p className="text-xl font-medium text-fg">{events.filter((event) => event.type === "General Visit").length}</p>
             </div>
-            <div className="rounded-md bg-slate-50 p-3">
-              <p className="text-slate-500">Tickets</p>
-              <p className="text-xl font-semibold text-slate-950">{events.filter((event) => event.type === "Ticket").length}</p>
+            <div className="rounded-lg bg-raised p-3">
+              <p className="text-fg-3">Tickets</p>
+              <p className="text-xl font-medium text-fg">{events.filter((event) => event.type === "Ticket").length}</p>
             </div>
-            <div className="rounded-md bg-slate-50 p-3">
-              <p className="text-slate-500">Selected</p>
-              <p className="text-xl font-semibold text-slate-950">{selectedEvents.length}</p>
+            <div className="rounded-lg bg-raised p-3">
+              <p className="text-fg-3">Selected</p>
+              <p className="text-xl font-medium text-fg">{selectedEvents.length}</p>
             </div>
           </CardContent>
         </Card>

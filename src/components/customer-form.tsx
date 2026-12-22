@@ -45,25 +45,25 @@ export function CustomerForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm lg:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
       <label className="space-y-2 lg:col-span-2">
-        <span className="text-sm font-medium text-slate-700">Customer / institution name</span>
+        <span className="text-sm font-medium text-fg-2">Customer / institution name</span>
         <Input name="NameOfCustomer" required />
       </label>
       <label className="space-y-2 lg:col-span-2">
-        <span className="text-sm font-medium text-slate-700">Address</span>
+        <span className="text-sm font-medium text-fg-2">Address</span>
         <Input name="Address" />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">District</span>
+        <span className="text-sm font-medium text-fg-2">District</span>
         <Input name="District" />
       </label>
       <label className="space-y-2">
-        <span className="text-sm font-medium text-slate-700">Province</span>
+        <span className="text-sm font-medium text-fg-2">Province</span>
         <Input name="Province" />
       </label>
       <label className="space-y-2 lg:col-span-2">
-        <span className="text-sm font-medium text-slate-700">Customer type</span>
+        <span className="text-sm font-medium text-fg-2">Customer type</span>
         <SelectNative name="CustomerType" defaultValue="Hospital">
           <option>Hospital</option>
           <option>Laboratory</option>

@@ -31,10 +31,10 @@ function MachinePhoto({ machine }: { machine: Machine }) {
   }
 
   return (
-    <div className="grid h-full w-full place-items-center bg-slate-100 text-slate-400">
+    <div className="grid h-full w-full place-items-center bg-raised text-fg-3">
       <div className="text-center">
         <ImageIcon className="mx-auto size-8" />
-        <p className="mt-2 text-xs font-medium text-slate-500">No photo</p>
+        <p className="mt-2 text-xs font-medium text-fg-3">No photo</p>
       </div>
     </div>
   );
@@ -121,8 +121,8 @@ export default async function MachinesPage({
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Machines</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Machines</h1>
+          <p className="text-sm text-fg-3">
             Lookup installed equipment by institution, device, model, serial number, contract, and ticket history.
           </p>
         </div>
@@ -187,13 +187,13 @@ export default async function MachinesPage({
       <div className="space-y-5">
         {grouped.map(({ customer, machines }) => (
           <section key={customer.CustomerID} className="space-y-3">
-            <div className="flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-2 border-b border-line pb-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <Building2 className="size-5 text-sky-600" />
-                  <h2 className="text-lg font-semibold text-slate-950">{customer.HospitalName}</h2>
+                  <Building2 className="size-5 text-brand" />
+                  <h2 className="text-lg font-medium text-fg">{customer.HospitalName}</h2>
                 </div>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-fg-3">
                   {customer.Department ? `${customer.Department} - ` : ""}
                   {customer.Address || customer.District || customer.Phone}
                 </p>
@@ -206,27 +206,27 @@ export default async function MachinesPage({
                 <Link
                   key={machine.MachineID}
                   href={`/machines/${machine.MachineID}`}
-                  className="grid overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm sm:grid-cols-[168px_1fr]"
+                  className="grid overflow-hidden rounded-lg border border-line bg-surface sm:grid-cols-[168px_1fr]"
                 >
                   <div className="aspect-[4/3] sm:aspect-auto sm:min-h-full">
                     <MachinePhoto machine={machine} />
                   </div>
                   <div className="space-y-4 p-4">
                     <div>
-                      <h3 className="text-base font-semibold text-slate-950">
+                      <h3 className="text-base font-medium text-fg">
                         {machine.DeviceName || "Unnamed device"}
                       </h3>
-                      <p className="text-sm text-slate-500">
+                      <p className="text-sm text-fg-3">
                         {[machine.Brand, machine.Model, machine.SerialNumber].filter(Boolean).join(" - ")}
                       </p>
                     </div>
 
                     <div className="grid gap-2 text-sm sm:grid-cols-2">
                       <div className="flex items-start gap-2">
-                        <MapPin className="mt-0.5 size-4 text-slate-400" />
+                        <MapPin className="mt-0.5 size-4 text-fg-3" />
                         <div>
-                          <p className="font-medium text-slate-700">{machine.customerName}</p>
-                          <p className="text-slate-500">
+                          <p className="font-medium text-fg-2">{machine.customerName}</p>
+                          <p className="text-fg-3">
                             {[machine.Department, machine.customerAddress || machine.customerDistrict || "Location not set"]
                               .filter(Boolean)
                               .join(" - ")}
@@ -234,26 +234,26 @@ export default async function MachinesPage({
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
-                        <CalendarCheck className="mt-0.5 size-4 text-slate-400" />
+                        <CalendarCheck className="mt-0.5 size-4 text-fg-3" />
                         <div>
-                          <p className="font-medium text-slate-700">Next PMS {machine.NextPMS || "not set"}</p>
-                          <p className="text-slate-500">Last PMS {machine.LastPMS || "not set"}</p>
+                          <p className="font-medium text-fg-2">Next PMS {machine.NextPMS || "not set"}</p>
+                          <p className="text-fg-3">Last PMS {machine.LastPMS || "not set"}</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="grid gap-2 rounded-md bg-slate-50 p-3 text-sm sm:grid-cols-3">
+                    <div className="grid gap-2 rounded-lg bg-raised p-3 text-sm sm:grid-cols-3">
                       <div>
-                        <p className="text-slate-500">Contract</p>
-                        <p className="font-medium text-slate-900">{machine.ContractType || "Not set"}</p>
+                        <p className="text-fg-3">Contract</p>
+                        <p className="font-medium text-fg">{machine.ContractType || "Not set"}</p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Warranty</p>
-                        <p className="font-medium text-slate-900">{machine.WarrantyExpiry || "Not set"}</p>
+                        <p className="text-fg-3">Warranty</p>
+                        <p className="font-medium text-fg">{machine.WarrantyExpiry || "Not set"}</p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Tickets</p>
-                        <p className="font-medium text-slate-900">
+                        <p className="text-fg-3">Tickets</p>
+                        <p className="font-medium text-fg">
                           {machine.openTickets.length} open / {machine.ticketCount} total
                         </p>
                       </div>
@@ -261,14 +261,14 @@ export default async function MachinesPage({
 
                     {machine.openTickets.length ? (
                       <div className="space-y-2">
-                        <p className="text-xs font-semibold uppercase text-slate-500">Pending ticket context</p>
+                        <p className="text-xs font-medium uppercase text-fg-3">Pending ticket context</p>
                         {machine.openTickets.slice(0, 2).map((ticket) => (
                           <Link
                             key={ticket.TicketID}
                             href={`/tickets/${ticket.TicketID}`}
-                            className="flex items-center justify-between gap-3 rounded-md border border-slate-200 px-3 py-2 text-sm transition hover:border-sky-200 hover:bg-sky-50"
+                            className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 text-sm transition hover:border-line-strong hover:bg-raised"
                           >
-                            <span className="font-medium text-slate-800">{ticket.TicketTitle}</span>
+                            <span className="font-medium text-fg">{ticket.TicketTitle}</span>
                             <Badge variant="amber">{ticket.TicketStatus}</Badge>
                           </Link>
                         ))}
@@ -282,10 +282,10 @@ export default async function MachinesPage({
         ))}
 
         {!filtered.length ? (
-          <div className="rounded-lg border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <Cpu className="mx-auto size-10 text-slate-300" />
-            <h2 className="mt-3 text-lg font-semibold text-slate-950">No equipment matched</h2>
-            <p className="mt-1 text-sm text-slate-500">Try another institution, device name, model, or serial number.</p>
+          <div className="rounded-lg border border-line bg-surface p-8 text-center">
+            <Cpu className="mx-auto size-10 text-fg-3" />
+            <h2 className="mt-3 text-lg font-medium text-fg">No equipment matched</h2>
+            <p className="mt-1 text-sm text-fg-3">Try another institution, device name, model, or serial number.</p>
           </div>
         ) : null}
       </div>

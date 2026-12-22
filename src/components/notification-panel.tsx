@@ -90,18 +90,18 @@ export function NotificationPanel() {
         type="button"
         variant="ghost"
         size="icon"
-        className="relative size-10 shrink-0 cursor-pointer rounded-md border border-slate-200 bg-white text-[#12384f] shadow-sm hover:bg-[#f7fbff]"
+        className="relative size-10 shrink-0 cursor-pointer rounded-lg border border-line bg-surface text-fg hover:bg-raised"
         onClick={() => setOpen(true)}
         aria-label="Notifications"
       >
         <Bell className="size-5" />
         {unreadCount ? (
-          <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-rose-600 ring-2 ring-white">
+          <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-negative ring-2 ring-white">
             <span className="sr-only">{unreadCount} unread notifications</span>
           </span>
         ) : null}
         {unreadCount > 1 ? (
-          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-5 text-white shadow-sm">
+          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-negative px-1 text-[10px] font-medium leading-5 text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         ) : null}
@@ -111,19 +111,19 @@ export function NotificationPanel() {
         ? createPortal(
         <div className="fixed inset-0 z-[2147483000] overflow-hidden">
           <button
-            className="absolute inset-0 cursor-default bg-slate-950/40 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-fg/40 backdrop-blur-sm"
             type="button"
             aria-label="Close notifications"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[27rem] flex-col border-l border-slate-200 bg-white shadow-2xl sm:right-4 sm:top-4 sm:h-[calc(100dvh-2rem)] sm:rounded-lg sm:border">
-            <div className="flex min-h-[72px] items-center justify-between gap-3 border-b border-slate-200 px-5">
+          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[27rem] flex-col border-l border-line bg-surface shadow-2xl sm:right-4 sm:top-4 sm:h-[calc(100dvh-2rem)] sm:rounded-lg sm:border">
+            <div className="flex min-h-[72px] items-center justify-between gap-3 border-b border-line px-5">
               <div>
                 <div className="flex items-center gap-2">
-                  <p className="text-base font-semibold text-[#12384f]">Notifications</p>
+                  <p className="text-base font-medium text-fg">Notifications</p>
                   {unreadCount ? <Badge variant="blue">{unreadCount} unread</Badge> : null}
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500">{loading ? "Refreshing" : `${notifications.length} recent alerts`}</p>
+                <p className="mt-0.5 text-xs text-fg-3">{loading ? "Refreshing" : `${notifications.length} recent alerts`}</p>
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -142,24 +142,24 @@ export function NotificationPanel() {
                 </Button>
               </div>
             </div>
-            <div className="flex-1 space-y-2 overflow-y-auto bg-slate-50 p-3 sm:p-4">
+            <div className="flex-1 space-y-2 overflow-y-auto bg-raised p-3 sm:p-4">
               {notifications.map((notification) => {
                 const unread = !notification.ReadAt && notification.Status !== "Read";
                 const content = (
                   <div
-                    className={`relative rounded-md border bg-white p-4 text-left shadow-sm transition ${
-                      unread ? "border-sky-300 ring-1 ring-sky-100" : "border-slate-200 hover:border-slate-300 hover:bg-white"
+                    className={`relative rounded-lg border bg-surface p-4 text-left transition ${
+                      unread ? "border-brand ring-1 ring-line" : "border-line hover:border-line-strong hover:bg-surface"
                     }`}
                   >
-                    {unread ? <span className="absolute left-0 top-4 h-8 w-1 rounded-r-full bg-sky-500" /> : null}
+                    {unread ? <span className="absolute left-0 top-4 h-8 w-1 rounded-r-full bg-brand" /> : null}
                     <div className="flex items-start gap-3 pl-2">
-                      <span className={`mt-1 size-2 shrink-0 rounded-full ${unread ? "bg-sky-500" : "bg-slate-300"}`} />
+                      <span className={`mt-1 size-2 shrink-0 rounded-full ${unread ? "bg-brand" : "bg-line-strong"}`} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
-                          <p className="line-clamp-2 text-sm font-semibold leading-5 text-slate-950">{notification.Subject}</p>
-                          <p className="shrink-0 text-[11px] font-medium text-slate-400">{formatDateTime(notification.CreatedAt)}</p>
+                          <p className="line-clamp-2 text-sm font-medium leading-5 text-fg">{notification.Subject}</p>
+                          <p className="shrink-0 text-[11px] font-medium text-fg-3">{formatDateTime(notification.CreatedAt)}</p>
                         </div>
-                        <p className="mt-1 line-clamp-3 text-sm leading-5 text-slate-600">{notification.Message}</p>
+                        <p className="mt-1 line-clamp-3 text-sm leading-5 text-fg-2">{notification.Message}</p>
                       </div>
                     </div>
                   </div>
@@ -189,11 +189,11 @@ export function NotificationPanel() {
                 );
               })}
               {!notifications.length ? (
-                <div className="grid min-h-72 place-items-center rounded-md border border-dashed border-slate-200 bg-white p-6 text-center">
+                <div className="grid min-h-72 place-items-center rounded-lg border border-dashed border-line bg-surface p-6 text-center">
                   <div>
-                    <Inbox className="mx-auto size-8 text-slate-300" />
-                    <p className="mt-3 text-sm font-medium text-slate-700">No notifications</p>
-                    <p className="mt-1 text-xs text-slate-500">Operational alerts will appear here.</p>
+                    <Inbox className="mx-auto size-8 text-fg-3" />
+                    <p className="mt-3 text-sm font-medium text-fg-2">No notifications</p>
+                    <p className="mt-1 text-xs text-fg-3">Operational alerts will appear here.</p>
                   </div>
                 </div>
               ) : null}

@@ -96,9 +96,9 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 xl:grid-cols-[1fr_340px]">
-      <div className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm lg:grid-cols-2">
+      <div className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
         <label className="space-y-2 lg:col-span-2">
-          <span className="text-sm font-medium text-slate-700">Customer / institution</span>
+          <span className="text-sm font-medium text-fg-2">Customer / institution</span>
           <SelectNative name="CustomerID" required>
             <option value="">Select customer</option>
             {sortedCustomers.map((customer) => (
@@ -109,11 +109,11 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
           </SelectNative>
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Department / installed location</span>
+          <span className="text-sm font-medium text-fg-2">Department / installed location</span>
           <Input name="Department" placeholder="ICU, OT, Radiology..." />
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Device model</span>
+          <span className="text-sm font-medium text-fg-2">Device model</span>
           <SelectNative name="ModelID" required value={modelId} onChange={(event) => setModelId(event.target.value)}>
             <option value="">Select model</option>
             {sortedDeviceModels.map((model) => (
@@ -124,19 +124,19 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
           </SelectNative>
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Brand</span>
+          <span className="text-sm font-medium text-fg-2">Brand</span>
           <Input value={selectedModel?.BrandName ?? ""} readOnly placeholder="Auto-filled from model" />
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">PMS frequency</span>
+          <span className="text-sm font-medium text-fg-2">PMS frequency</span>
           <Input value={selectedModel?.PMSFrequency ? `${selectedModel.PMSFrequency} days` : ""} readOnly placeholder="Auto-filled" />
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Serial number</span>
+          <span className="text-sm font-medium text-fg-2">Serial number</span>
           <Input name="SerialNumber" required />
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Installation date</span>
+          <span className="text-sm font-medium text-fg-2">Installation date</span>
           <Input
             name="InstallationDate"
             type="date"
@@ -146,7 +146,7 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
           />
         </label>
         <label className="space-y-2">
-          <span className="text-sm font-medium text-slate-700">Warranty in years</span>
+          <span className="text-sm font-medium text-fg-2">Warranty in years</span>
           <Input
             name="WarrantyYears"
             type="number"
@@ -158,11 +158,11 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
           />
         </label>
         <label className="space-y-2 lg:col-span-2">
-          <span className="text-sm font-medium text-slate-700">Photo URL override</span>
+          <span className="text-sm font-medium text-fg-2">Photo URL override</span>
           <Input name="ImageURL" placeholder="Optional public image URL" />
         </label>
         <label className="space-y-2 lg:col-span-2">
-          <span className="text-sm font-medium text-slate-700">Remarks</span>
+          <span className="text-sm font-medium text-fg-2">Remarks</span>
           <Textarea name="Remarks" />
         </label>
         <div className="flex justify-end lg:col-span-2">
@@ -174,27 +174,27 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
       </div>
 
       <aside className="space-y-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-lg border border-line bg-surface p-4">
           <div className="flex items-center gap-2">
-            <CalendarDays className="size-5 text-sky-600" />
-            <h2 className="font-semibold text-slate-950">Auto calculation</h2>
+            <CalendarDays className="size-5 text-brand" />
+            <h2 className="font-medium text-fg">Auto calculation</h2>
           </div>
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between gap-3">
-              <dt className="text-slate-500">Warranty expiry</dt>
-              <dd className="font-medium text-slate-900">{preview.expiry || "Set valid inputs"}</dd>
+              <dt className="text-fg-3">Warranty expiry</dt>
+              <dd className="font-medium text-fg">{preview.expiry || "Set valid inputs"}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">First PMS dates</dt>
+              <dt className="text-fg-3">First PMS dates</dt>
               <dd className="mt-2 space-y-1">
                 {preview.pmsDates.length ? (
                   preview.pmsDates.map((date) => (
-                    <span key={date} className="mr-2 inline-flex rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800">
+                    <span key={date} className="mr-2 inline-flex rounded-full bg-raised px-2.5 py-1 text-xs font-medium text-brand">
                       {date}
                     </span>
                   ))
                 ) : (
-                  <span className="text-slate-500">Select a model with PMS frequency.</span>
+                  <span className="text-fg-3">Select a model with PMS frequency.</span>
                 )}
               </dd>
             </div>

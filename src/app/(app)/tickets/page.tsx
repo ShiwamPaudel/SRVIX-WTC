@@ -84,8 +84,8 @@ export default async function TicketsPage({
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Tickets</h1>
-          <p className="text-sm text-slate-500">Search, filter, assign, and track complaint resolution.</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Tickets</h1>
+          <p className="text-sm text-fg-3">Search, filter, assign, and track complaint resolution.</p>
         </div>
         {userIsAdmin ? (
           <Button asChild>
@@ -163,7 +163,7 @@ export default async function TicketsPage({
       </LiveFilterForm>
       <div className="space-y-3">
         {filtered.map((ticket) => <TicketCard key={ticket.TicketID} ticket={ticket} />)}
-        {!filtered.length ? <p className="rounded-lg bg-white p-5 text-sm text-slate-500">No tickets matched your filters.</p> : null}
+        {!filtered.length ? <p className="rounded-lg bg-surface p-5 text-sm text-fg-3">No tickets matched your filters.</p> : null}
       </div>
     </div>
   );

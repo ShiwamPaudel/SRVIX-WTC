@@ -41,12 +41,12 @@ export function ServiceCenterTaskForm({
   }
 
   return (
-    <form action={createServiceCenterTask} className="space-y-3 rounded-md border border-slate-200 p-3 text-left">
+    <form action={createServiceCenterTask} className="space-y-3 rounded-lg border border-line p-3 text-left">
       <input type="hidden" name="movementId" value={movementId} />
       <input type="hidden" name="installationId" value={installationId} />
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2 font-semibold text-slate-950">
-          <Wrench className="size-4 text-sky-600" />
+        <span className="flex items-center gap-2 font-medium text-fg">
+          <Wrench className="size-4 text-brand" />
           New service center task
         </span>
         <Button type="button" variant="ghost" size="icon" aria-label="Cancel task" onClick={() => setOpen(false)}>

@@ -17,8 +17,8 @@ export default async function AttendancePage() {
     <div className="space-y-5">
       <MapAutoRefresh />
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Attendance</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-2xl font-medium tracking-tight text-fg">Attendance</h1>
+        <p className="text-sm text-fg-3">
           {canViewAll
             ? "Daily, Weekly & Monthly Reporting with Attendance, Location Logs & Leave Traking of Engineers."
             : "Your attendance only. A day is present when you accepted or closed an assigned ticket, or sent a location."}

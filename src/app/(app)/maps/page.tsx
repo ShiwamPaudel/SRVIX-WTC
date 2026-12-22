@@ -72,8 +72,8 @@ export default async function MapsPage() {
     <div className="space-y-5">
       <MapAutoRefresh />
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Live Map</h1>
-        <p className="text-sm text-slate-500">The field force on the field as they should be.</p>
+        <h1 className="text-2xl font-medium tracking-tight text-fg">Live Map</h1>
+        <p className="text-sm text-fg-3">The field force on the field as they should be.</p>
       </div>
       {session?.user.engineerId ? (
         <Card>
@@ -87,28 +87,28 @@ export default async function MapsPage() {
         <CardContent>
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
             <GoogleMapView points={points} height={560} />
-            <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
-              <div className="border-b border-slate-200 bg-slate-50 px-3 py-2">
-                <p className="text-sm font-semibold text-slate-950">Engineer Status</p>
+            <div className="overflow-hidden rounded-lg border border-line bg-surface">
+              <div className="border-b border-line bg-raised px-3 py-2">
+                <p className="text-sm font-medium text-fg">Engineer Status</p>
               </div>
               <div className="max-h-[560px] overflow-auto">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="sticky top-0 bg-white text-xs uppercase text-slate-500 shadow-sm">
+                  <thead className="sticky top-0 bg-surface text-xs uppercase text-fg-3">
                     <tr>
-                      <th className="px-3 py-2 font-semibold">Engineer Name</th>
-                      <th className="px-3 py-2 font-semibold">Remarks</th>
+                      <th className="px-3 py-2 font-medium">Engineer Name</th>
+                      <th className="px-3 py-2 font-medium">Remarks</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line">
                     {locationRows.map(({ engineer, latest, active }) => (
                       <tr key={engineer.EngineerID} className="align-top">
                         <td className="px-3 py-3">
-                          <p className="font-medium text-slate-950">{engineer.EngineerName}</p>
-                          <p className="mt-1 text-xs text-slate-500">{latest ? locationUpdateLabel(latest.CreatedAt) : "No check in"}</p>
+                          <p className="font-medium text-fg">{engineer.EngineerName}</p>
+                          <p className="mt-1 text-xs text-fg-3">{latest ? locationUpdateLabel(latest.CreatedAt) : "No check in"}</p>
                         </td>
                         <td className="px-3 py-3">
                           {active ? (
-                            <p className="text-sm text-slate-700">{latest?.Remarks || "Active"}</p>
+                            <p className="text-sm text-fg-2">{latest?.Remarks || "Active"}</p>
                           ) : (
                             <Badge variant="slate">Inactive</Badge>
                           )}
@@ -126,15 +126,15 @@ export default async function MapsPage() {
         <CardHeader><CardTitle>Recent Location Updates</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {locationLogs.slice(-8).reverse().map((log) => (
-            <div key={log.LocationLogID} className="rounded-md border border-slate-200 p-3">
+            <div key={log.LocationLogID} className="rounded-lg border border-line p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-slate-950">{log.EngineerName}</p>
-                <p className="text-xs text-slate-500">{locationUpdateLabel(log.CreatedAt)}</p>
+                <p className="text-sm font-medium text-fg">{log.EngineerName}</p>
+                <p className="text-xs text-fg-3">{locationUpdateLabel(log.CreatedAt)}</p>
               </div>
-              {log.Remarks ? <p className="mt-1 text-sm text-slate-600">{log.Remarks}</p> : null}
+              {log.Remarks ? <p className="mt-1 text-sm text-fg-2">{log.Remarks}</p> : null}
             </div>
           ))}
-          {!locationLogs.length ? <p className="text-sm text-slate-500">No engineer location submissions yet.</p> : null}
+          {!locationLogs.length ? <p className="text-sm text-fg-3">No engineer location submissions yet.</p> : null}
         </CardContent>
       </Card>
     </div>

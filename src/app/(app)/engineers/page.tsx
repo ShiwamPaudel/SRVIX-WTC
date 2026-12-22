@@ -26,8 +26,8 @@ export default async function EngineersPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#12384f]">Engineers</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Engineers</h1>
+          <p className="text-sm text-fg-3">
             Engineer Accounts and Leave Requests Approval / Rejection
             {resignedCount ? ` - ${resignedCount} resigned` : ""}
           </p>

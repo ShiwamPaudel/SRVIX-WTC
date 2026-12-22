@@ -44,10 +44,10 @@ function daysBetween(start: Date, end: Date) {
 }
 
 function dueTone(row: PMSRow, today: Date) {
-  if (row.Status === "Completed") return "text-emerald-700 bg-emerald-50";
-  if (row.due < today) return "text-rose-700 bg-rose-50";
-  if (daysBetween(today, row.due) <= 7) return "text-amber-700 bg-amber-50";
-  return "text-sky-700 bg-sky-50";
+  if (row.Status === "Completed") return "text-positive bg-positive/10";
+  if (row.due < today) return "text-negative bg-negative/10";
+  if (daysBetween(today, row.due) <= 7) return "text-warning bg-warning/10";
+  return "text-brand bg-raised";
 }
 
 function dueLabel(row: PMSRow, today: Date) {
@@ -174,8 +174,8 @@ export default async function PMSPage({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">PMS</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-2xl font-medium tracking-tight text-fg">PMS</h1>
+        <p className="text-sm text-fg-3">
           Never Miss a PMS - Track them with Tickets.
         </p>
       </div>
@@ -222,17 +222,17 @@ export default async function PMSPage({
           </CardHeader>
           <CardContent className="space-y-3">
             {[...overdue, ...upcoming].slice(0, 6).map((row) => (
-              <div key={row.PMSID} className={`rounded-md p-3 ${dueTone(row, today)}`}>
+              <div key={row.PMSID} className={`rounded-lg p-3 ${dueTone(row, today)}`}>
                 <div className="flex items-center justify-between gap-3">
                   <CalendarClock className="size-5 shrink-0" />
-                  <span className="text-sm font-semibold">{formatDate(row.DueDate)}</span>
+                  <span className="text-sm font-medium">{formatDate(row.DueDate)}</span>
                 </div>
-                <p className="mt-2 text-sm font-semibold">{row.customerName}</p>
+                <p className="mt-2 text-sm font-medium">{row.customerName}</p>
                 <p className="text-sm">{[row.machineName, row.machineModel, row.department].filter(Boolean).join(" - ")}</p>
               </div>
             ))}
             {![...overdue, ...upcoming].length ? (
-              <p className="rounded-md bg-slate-50 p-3 text-sm text-slate-500">No pending PMS alerts.</p>
+              <p className="rounded-lg bg-raised p-3 text-sm text-fg-3">No pending PMS alerts.</p>
             ) : null}
           </CardContent>
         </Card>
@@ -243,15 +243,15 @@ export default async function PMSPage({
           </CardHeader>
           <CardContent className="space-y-3">
             {thisMonth.map((row) => (
-              <div key={row.PMSID} className="grid gap-3 rounded-md border border-slate-200 p-3 lg:grid-cols-[160px_1fr_150px_150px] lg:items-center">
+              <div key={row.PMSID} className="grid gap-3 rounded-lg border border-line p-3 lg:grid-cols-[160px_1fr_150px_150px] lg:items-center">
                 <div>
-                  <p className="text-xs font-semibold uppercase text-sky-700">PMS No. {row.pmsNumber}</p>
-                  <p className="text-sm font-semibold text-slate-950">{formatDate(row.DueDate)}</p>
-                  <p className="text-xs text-slate-500">{dueLabel(row, today)}</p>
+                  <p className="text-xs font-medium uppercase text-brand">PMS No. {row.pmsNumber}</p>
+                  <p className="text-sm font-medium text-fg">{formatDate(row.DueDate)}</p>
+                  <p className="text-xs text-fg-3">{dueLabel(row, today)}</p>
                 </div>
                 <div>
-                  <p className="font-medium text-slate-900">{row.customerName}</p>
-                  <p className="text-sm text-slate-500">
+                  <p className="font-medium text-fg">{row.customerName}</p>
+                  <p className="text-sm text-fg-3">
                     {[row.machineName, row.machineModel, row.department].filter(Boolean).join(" - ")}
                   </p>
                 </div>
@@ -264,7 +264,7 @@ export default async function PMSPage({
               </div>
             ))}
             {!thisMonth.length ? (
-              <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No PMS visits scheduled this month.</p>
+              <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No PMS visits scheduled this month.</p>
             ) : null}
           </CardContent>
         </Card>
@@ -276,24 +276,24 @@ export default async function PMSPage({
         </CardHeader>
         <CardContent className="grid gap-4 xl:grid-cols-2">
           {plans.map((plan) => (
-            <article key={plan.machine.MachineID} className="rounded-lg border border-slate-200 p-4">
+            <article key={plan.machine.MachineID} className="rounded-lg border border-line p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Wrench className="size-4 text-sky-600" />
-                    <h2 className="font-semibold text-slate-950">{plan.machine.DeviceName || "Unnamed machine"}</h2>
+                    <Wrench className="size-4 text-brand" />
+                    <h2 className="font-medium text-fg">{plan.machine.DeviceName || "Unnamed machine"}</h2>
                   </div>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-fg-3">
                     {[plan.machine.Model, plan.machine.SerialNumber, plan.department].filter(Boolean).join(" - ")}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-slate-700">{plan.customerName}</p>
+                  <p className="mt-1 text-sm font-medium text-fg-2">{plan.customerName}</p>
                 </div>
                 <Badge variant="blue">{plan.totalPending} pending</Badge>
               </div>
 
-              <div className="mt-4 rounded-md bg-slate-50 p-3">
-                <p className="text-xs font-semibold uppercase text-slate-500">Next PMS</p>
-                <p className="mt-1 text-sm font-semibold text-slate-950">
+              <div className="mt-4 rounded-lg bg-raised p-3">
+                <p className="text-xs font-medium uppercase text-fg-3">Next PMS</p>
+                <p className="mt-1 text-sm font-medium text-fg">
                   {plan.next ? formatDate(plan.next.DueDate) : "No upcoming PMS"}
                 </p>
               </div>
@@ -301,7 +301,7 @@ export default async function PMSPage({
               {plan.monthRows.length ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {plan.monthRows.map((row) => (
-                    <span key={row.PMSID} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                    <span key={row.PMSID} className="rounded-full bg-raised px-2.5 py-1 text-xs font-medium text-fg-2">
                       {formatDate(row.DueDate)}
                     </span>
                   ))}
@@ -309,7 +309,7 @@ export default async function PMSPage({
               ) : null}
             </article>
           ))}
-          {!plans.length ? <p className="text-sm text-slate-500">No PMS plans found.</p> : null}
+          {!plans.length ? <p className="text-sm text-fg-3">No PMS plans found.</p> : null}
         </CardContent>
       </Card>
 
@@ -324,21 +324,21 @@ export default async function PMSPage({
               .slice(-8)
               .reverse()
               .map((row) => (
-                <div key={row.PMSID} className="flex flex-col gap-2 rounded-md border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div key={row.PMSID} className="flex flex-col gap-2 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-medium text-fg">
                       PMS No. {row.pmsNumber} - {row.customerName}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-fg-3">
                       {[row.machineModel, row.machineSerial, row.department].filter(Boolean).join(" - ")}
                     </p>
-                    <p className="text-xs text-slate-500">Completed {formatDate(row.CompletionDate || row.DueDate)}</p>
+                    <p className="text-xs text-fg-3">Completed {formatDate(row.CompletionDate || row.DueDate)}</p>
                   </div>
                   <PMSTicketLink ticketId={row.ticket?.TicketID} />
                 </div>
               ))}
             {!filteredRows.some((row) => row.isCompleted) ? (
-              <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No completed PMS records yet.</p>
+              <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No completed PMS records yet.</p>
             ) : null}
           </CardContent>
         </Card>
@@ -349,12 +349,12 @@ export default async function PMSPage({
           </CardHeader>
           <CardContent className="space-y-3">
             {filteredRows.slice(0, 12).map((row) => (
-              <div key={row.PMSID} className="flex flex-col gap-2 rounded-md border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between">
+              <div key={row.PMSID} className="flex flex-col gap-2 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-slate-950">
+                  <p className="text-sm font-medium text-fg">
                     PMS No. {row.pmsNumber} - {formatDate(row.DueDate)}
                   </p>
-                  <p className="text-sm text-slate-500">{[row.customerName, row.machineModel].filter(Boolean).join(" - ")}</p>
+                  <p className="text-sm text-fg-3">{[row.customerName, row.machineModel].filter(Boolean).join(" - ")}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge status={row.displayStatus} />
@@ -362,7 +362,7 @@ export default async function PMSPage({
                 </div>
               </div>
             ))}
-            {!filteredRows.length ? <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No PMS records found.</p> : null}
+            {!filteredRows.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">No PMS records found.</p> : null}
           </CardContent>
         </Card>
       </div>
@@ -371,7 +371,7 @@ export default async function PMSPage({
 }
 
 function PMSTicketLink({ ticketId }: { ticketId?: string }) {
-  if (!ticketId) return <span className="text-xs font-medium text-slate-500">Auto ticket pending</span>;
+  if (!ticketId) return <span className="text-xs font-medium text-fg-3">Auto ticket pending</span>;
 
   return (
     <Button asChild size="sm" variant="secondary">
@@ -395,20 +395,20 @@ function Metric({
   tone?: "blue" | "green" | "rose";
 }) {
   const classes = {
-    blue: "bg-sky-50 text-sky-700",
-    green: "bg-emerald-50 text-emerald-700",
-    rose: "bg-rose-50 text-rose-700",
+    blue: "bg-raised text-brand",
+    green: "bg-positive/10 text-positive",
+    rose: "bg-negative/10 text-negative",
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-slate-500">{title}</p>
-        <span className={`grid size-9 place-items-center rounded-md ${classes[tone]}`}>
+        <p className="text-sm text-fg-3">{title}</p>
+        <span className={`grid size-9 place-items-center rounded-lg ${classes[tone]}`}>
           <Icon className="size-5" />
         </span>
       </div>
-      <p className="mt-2 text-2xl font-semibold text-slate-950">{value}</p>
+      <p className="mt-2 text-2xl font-medium text-fg">{value}</p>
     </div>
   );
 }

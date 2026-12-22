@@ -43,10 +43,10 @@ function DevicePhoto({ machine }: { machine: { ImageURL?: string; DeviceName?: s
   }
 
   return (
-    <div className="grid h-full w-full place-items-center bg-slate-100 text-slate-400">
+    <div className="grid h-full w-full place-items-center bg-raised text-fg-3">
       <div className="text-center">
         <ImageIcon className="mx-auto size-8" />
-        <p className="mt-2 text-xs font-medium text-slate-500">No photo</p>
+        <p className="mt-2 text-xs font-medium text-fg-3">No photo</p>
       </div>
     </div>
   );
@@ -77,8 +77,8 @@ export default async function ServiceCenterPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Service Center</h1>
-        <p className="text-sm text-slate-500">Machines currently inside the service center and the work done on them.</p>
+        <h1 className="text-2xl font-medium tracking-tight text-fg">Service Center</h1>
+        <p className="text-sm text-fg-3">Machines currently inside the service center and the work done on them.</p>
       </div>
 
       <div className="space-y-4">
@@ -92,11 +92,11 @@ export default async function ServiceCenterPage() {
               <CardHeader className="gap-3 sm:flex sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <CardTitle>{machineLabel(machine)}</CardTitle>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-fg-3">
                     Brought from {movement.FromCustomerName || machine.NameOfCustomer || "customer not linked"}
                     {movement.FromDepartment ? ` - ${movement.FromDepartment}` : ""}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">Received {formatDateTime(movement.ReceivedAt)}</p>
+                  <p className="mt-1 text-xs text-fg-3">Received {formatDateTime(movement.ReceivedAt)}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Badge variant={statusVariant(movement.Status)}>{movement.Status || "In Service Center"}</Badge>
@@ -112,7 +112,7 @@ export default async function ServiceCenterPage() {
               <CardContent className="grid gap-4 xl:grid-cols-[220px_1fr_360px]">
                 <Link
                   href={`/machines/${machine.MachineID}`}
-                  className="block overflow-hidden rounded-md border border-slate-200 bg-slate-50"
+                  className="block overflow-hidden rounded-lg border border-line bg-raised"
                   aria-label={`Open ${machineLabel(machine)} machine details`}
                 >
                   <div className="aspect-[4/3] xl:h-full xl:min-h-56">
@@ -123,18 +123,18 @@ export default async function ServiceCenterPage() {
                 <div className="space-y-3">
                   {recentTasks.length ? (
                     recentTasks.slice(0, 4).map((task) => (
-                      <div key={task.TaskID} className="rounded-md border border-slate-200 p-3">
+                      <div key={task.TaskID} className="rounded-lg border border-line p-3">
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <p className="font-semibold text-slate-950">{task.Title}</p>
-                            <p className="text-sm text-slate-500">
+                            <p className="font-medium text-fg">{task.Title}</p>
+                            <p className="text-sm text-fg-3">
                               {task.EngineerName || task.EngineerID} - {task.Status === "Closed" ? `Closed ${formatDateTime(task.ClosedAt)}` : `Started ${formatDateTime(task.CreatedAt)}`}
                             </p>
                           </div>
                           <Badge variant={task.Status === "Closed" ? "green" : "amber"}>{task.Status}</Badge>
                         </div>
                         {task.Remarks || task.ClosedRemarks ? (
-                          <p className="mt-2 text-sm text-slate-600">{task.ClosedRemarks || task.Remarks}</p>
+                          <p className="mt-2 text-sm text-fg-2">{task.ClosedRemarks || task.Remarks}</p>
                         ) : null}
                         {task.Status !== "Closed" && task.EngineerID === currentEngineerId ? (
                           <form action={closeServiceCenterTask} className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -149,7 +149,7 @@ export default async function ServiceCenterPage() {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-md bg-slate-50 p-4 text-sm text-slate-500">No tasks yet.</div>
+                    <div className="rounded-lg bg-raised p-4 text-sm text-fg-3">No tasks yet.</div>
                   )}
                 </div>
 
@@ -162,16 +162,16 @@ export default async function ServiceCenterPage() {
                     />
                   ) : null}
                   {currentEngineerId && movement.Status === SERVICE_CENTER_REPAIRED_STATUS ? (
-                    <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+                    <div className="rounded-lg border border-positive/25 bg-positive/10 p-3 text-sm text-positive">
                       This machine is marked repaired and ready for admin deployment.
                     </div>
                   ) : null}
 
                   {userIsAdmin ? (
-                    <div className="space-y-3 rounded-md border border-slate-200 p-3">
+                    <div className="space-y-3 rounded-lg border border-line p-3">
                       <div className="flex items-center gap-2">
-                        <Cpu className="size-4 text-sky-600" />
-                        <p className="font-semibold text-slate-950">Admin</p>
+                        <Cpu className="size-4 text-brand" />
+                        <p className="font-medium text-fg">Admin</p>
                       </div>
                       <form action={markServiceCenterRepaired}>
                         <input type="hidden" name="movementId" value={movement.MovementID} />
@@ -191,7 +191,7 @@ export default async function ServiceCenterPage() {
                           ))}
                         </SelectNative>
                         <Input name="department" placeholder="Department / location" defaultValue={movement.FromDepartment} />
-                        {!canDeploy ? <p className="text-xs text-slate-500">Mark repaired before deployment.</p> : null}
+                        {!canDeploy ? <p className="text-xs text-fg-3">Mark repaired before deployment.</p> : null}
                         <Button size="sm" className="w-full justify-center" disabled={!canDeploy}>
                           <Send className="size-4" />
                           Deploy
@@ -206,10 +206,10 @@ export default async function ServiceCenterPage() {
         })}
 
         {!rows.length ? (
-          <div className="rounded-lg border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <Cpu className="mx-auto size-10 text-slate-300" />
-            <h2 className="mt-3 text-lg font-semibold text-slate-950">No machines in the service center</h2>
-            <p className="mt-1 text-sm text-slate-500">Returned machines will appear here.</p>
+          <div className="rounded-lg border border-line bg-surface p-8 text-center">
+            <Cpu className="mx-auto size-10 text-fg-3" />
+            <h2 className="mt-3 text-lg font-medium text-fg">No machines in the service center</h2>
+            <p className="mt-1 text-sm text-fg-3">Returned machines will appear here.</p>
           </div>
         ) : null}
       </div>

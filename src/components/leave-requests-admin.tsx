@@ -47,22 +47,22 @@ export function LeaveRequestsAdmin({ initialRequests }: { initialRequests: Leave
   return (
     <section className="space-y-3">
       <div>
-        <h2 className="text-lg font-semibold text-[#12384f]">Leave Requests</h2>
-        <p className="text-sm text-slate-500">Approve or reject engineer leave requests.</p>
+        <h2 className="text-lg font-medium text-fg">Leave Requests</h2>
+        <p className="text-sm text-fg-3">Approve or reject engineer leave requests.</p>
       </div>
       <div className="grid gap-3">
         {requests.map((request) => (
-          <div key={request.LeaveRequestID} className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={request.LeaveRequestID} className="rounded-lg border border-line bg-surface p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-semibold text-slate-950">{request.EngineerName}</p>
-                <p className="text-sm text-slate-500">
+                <p className="font-medium text-fg">{request.EngineerName}</p>
+                <p className="text-sm text-fg-3">
                   {formatDate(request.LeaveDate)} requested {formatDateTime(request.CreatedAt)}
                 </p>
               </div>
               <Badge variant={variant(request.Status)}>{request.Status}</Badge>
             </div>
-            <p className="mt-3 text-sm text-slate-700">{request.Reason}</p>
+            <p className="mt-3 text-sm text-fg-2">{request.Reason}</p>
             {request.Status === "Pending" ? (
               <div className="mt-3 grid gap-3 md:grid-cols-[1fr_auto_auto] md:items-start">
                 <Textarea
@@ -91,14 +91,14 @@ export function LeaveRequestsAdmin({ initialRequests }: { initialRequests: Leave
                 </Button>
               </div>
             ) : (
-              <p className="mt-3 rounded-md bg-slate-50 p-3 text-sm text-slate-600">
+              <p className="mt-3 rounded-lg bg-raised p-3 text-sm text-fg-2">
                 {request.ReviewReason || "No review reason added."}
               </p>
             )}
           </div>
         ))}
         {!requests.length ? (
-          <div className="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 shadow-sm">
+          <div className="rounded-lg border border-line bg-surface p-6 text-center text-sm text-fg-3">
             No leave requests yet.
           </div>
         ) : null}

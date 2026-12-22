@@ -33,15 +33,16 @@ export function SignaturePad({ onSaved }: { onSaved?: (url: string) => void }) {
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
-          <p className="font-medium text-slate-950">Customer signature</p>
-          <p className="text-sm text-slate-500">Capture confirmation on mobile or tablet.</p>
+          <p className="font-medium text-fg">Customer signature</p>
+          <p className="text-sm text-fg-3">Capture confirmation on mobile or tablet.</p>
         </div>
-        <PenLine className="size-5 text-sky-600" />
+        <PenLine className="size-5 text-fg-3" />
       </div>
-      <div className="overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+      {/* The pad stays white with dark (default black) ink in both themes. */}
+      <div className="overflow-hidden rounded-lg border border-line-strong bg-white">
         <SignatureCanvas ref={ref} canvasProps={{ className: "h-44 w-full" }} />
       </div>
       <div className="mt-3 flex justify-end gap-2">

@@ -128,12 +128,12 @@ export function TicketClosePanel({
           disabled={!canClose || isClosed}
         />
         {canClose && !isClosed ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-fg-3">
             Save remarks any time - for example a pending reason. The ticket stays pending until you close it.
           </p>
         ) : null}
         {reportRequired && !reportAttached && !isClosed ? (
-          <p className="text-sm text-amber-700">Attach a service report before closing this ticket.</p>
+          <p className="text-sm text-warning">Attach a service report before closing this ticket.</p>
         ) : null}
         {canClose && !isClosed ? (
           <Button

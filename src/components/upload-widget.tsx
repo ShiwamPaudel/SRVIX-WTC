@@ -71,15 +71,15 @@ export function UploadWidget({
   }
 
   return (
-    <div className="rounded-lg border border-dashed border-slate-300 bg-white p-4">
+    <div className="rounded-lg border border-dashed border-line-strong bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-medium text-slate-950">{title}</p>
-          <p className="text-sm text-slate-500">{description}</p>
+          <p className="font-medium text-fg">{title}</p>
+          <p className="text-sm text-fg-3">{description}</p>
         </div>
         <label>
           <input className="sr-only" type="file" accept={accept} multiple onChange={onChange} />
-          <span className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md bg-[#087fb6] px-4 text-sm font-medium text-white transition hover:bg-[#006da3]">
+          <span className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white transition hover:bg-brand-hover">
             {loading ? <UploadCloud className="size-4 animate-pulse" /> : accept.includes("pdf") ? <FileUp className="size-4" /> : <Camera className="size-4" />}
             {loading ? "Uploading..." : buttonLabel}
           </span>
@@ -88,8 +88,8 @@ export function UploadWidget({
       {urls.length ? (
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {urls.map((url) => (
-            <div key={url} className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-sm">
-              <a className="truncate text-sky-700" href={url} target="_blank" rel="noreferrer">
+            <div key={url} className="flex items-center justify-between rounded-lg bg-raised px-3 py-2 text-sm">
+              <a className="truncate text-brand" href={url} target="_blank" rel="noreferrer">
                 {url}
               </a>
               {canRemove ? (

@@ -17,7 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { compareDateValues, isContractActive } from "@/lib/coverage";
 import type { ContractRecord, Engineer, PMSSchedule, Ticket } from "@/types/service";
 
-const colors = ["#0284c7", "#059669", "#f59e0b", "#e11d48", "#64748b", "#7c3aed"];
+const colors = ["var(--chart-1)", "var(--chart-2)", "var(--warning)", "var(--negative)", "var(--fg-3)", "var(--accent)"];
 const dayMs = 24 * 60 * 60 * 1000;
 
 function parseDate(value?: string) {
@@ -106,7 +106,7 @@ export function DashboardInsights({
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={statusData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
               <Tooltip />
@@ -139,11 +139,11 @@ export function DashboardInsights({
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={pmsData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
               <Tooltip />
-              <Bar dataKey="value" fill="#0284c7" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -158,7 +158,7 @@ export function DashboardInsights({
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
               <Tooltip />
-              <Bar dataKey="value" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="var(--warning)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -168,23 +168,23 @@ export function DashboardInsights({
           <CardTitle>Field Signal</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
-            <span className="text-sm font-medium text-slate-700">Live in 2 hrs</span>
+          <div className="flex items-center justify-between rounded-lg bg-raised px-3 py-2">
+            <span className="text-sm font-medium text-fg-2">Live in 2 hrs</span>
             <Badge variant="green">{liveEngineers}</Badge>
           </div>
-          <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
-            <span className="text-sm font-medium text-slate-700">No recent signal</span>
+          <div className="flex items-center justify-between rounded-lg bg-raised px-3 py-2">
+            <span className="text-sm font-medium text-fg-2">No recent signal</span>
             <Badge variant="amber">{Math.max(engineers.length - liveEngineers, 0)}</Badge>
           </div>
           <div className="space-y-2">
-            <p className="text-sm font-medium text-slate-700">Contracts ending soon</p>
+            <p className="text-sm font-medium text-fg-2">Contracts ending soon</p>
             {contractWatch.map((contract) => (
-              <div key={contract.ContractID} className="rounded-md border border-slate-200 p-2">
-                <p className="truncate text-sm font-semibold text-slate-950">{contract.NameOfCustomer}</p>
-                <p className="text-xs text-slate-500">{contract.ContractType} ends {contract.ContractEnd}</p>
+              <div key={contract.ContractID} className="rounded-lg border border-line p-2">
+                <p className="truncate text-sm font-medium text-fg">{contract.NameOfCustomer}</p>
+                <p className="text-xs text-fg-3">{contract.ContractType} ends {contract.ContractEnd}</p>
               </div>
             ))}
-            {!contractWatch.length ? <p className="text-sm text-slate-500">No active contract alerts.</p> : null}
+            {!contractWatch.length ? <p className="text-sm text-fg-3">No active contract alerts.</p> : null}
           </div>
         </CardContent>
       </Card>

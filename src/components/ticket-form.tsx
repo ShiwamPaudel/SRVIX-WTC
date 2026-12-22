@@ -142,15 +142,15 @@ export function TicketForm({
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 xl:grid-cols-[1fr_360px]">
-      <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="space-y-4 rounded-lg border border-line bg-surface p-5">
         <Input type="hidden" {...form.register("TicketID")} />
         <div className="grid gap-4 md:grid-cols-2">
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Visit date</span>
+            <span className="text-sm font-medium text-fg-2">Visit date</span>
             <Input type="date" {...form.register("VisitDate")} />
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Customer</span>
+            <span className="text-sm font-medium text-fg-2">Customer</span>
             <SelectNative {...form.register("CustomerID")}>
               <option value="">Select customer</option>
               {customers.map((customer) => (
@@ -159,7 +159,7 @@ export function TicketForm({
             </SelectNative>
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Machine</span>
+            <span className="text-sm font-medium text-fg-2">Machine</span>
             <SelectNative value={machineId} onChange={(event) => onMachineChange(event.target.value)}>
               <option value="">Select machine</option>
               {relatedMachines.map((machine) => (
@@ -170,28 +170,28 @@ export function TicketForm({
             </SelectNative>
           </label>
           <label className="space-y-2 md:col-span-2">
-            <span className="text-sm font-medium text-slate-700">Ticket title</span>
+            <span className="text-sm font-medium text-fg-2">Ticket title</span>
             <Input {...form.register("TicketTitle")} placeholder="Short issue summary" />
           </label>
           <label className="space-y-2 md:col-span-2">
-            <span className="text-sm font-medium text-slate-700">Problem description</span>
+            <span className="text-sm font-medium text-fg-2">Problem description</span>
             <Textarea {...form.register("ProblemDescription")} placeholder="Detailed complaint, alarm, error code, and observed impact" />
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Service type</span>
+            <span className="text-sm font-medium text-fg-2">Service type</span>
             <SelectNative {...form.register("ServiceType")}>
               {serviceTypes.map((type) => <option key={type}>{type}</option>)}
             </SelectNative>
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Contract</span>
+            <span className="text-sm font-medium text-fg-2">Contract</span>
             <Input value={selectedMachine?.ContractType ?? form.watch("ContractType")} readOnly />
             <Input type="hidden" {...form.register("ContractType")} />
           </label>
           <div className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Status</span>
+            <span className="text-sm font-medium text-fg-2">Status</span>
             <Input type="hidden" {...form.register("TicketStatus")} />
-            <div className="grid grid-cols-2 gap-2 rounded-md border border-slate-200 bg-slate-50 p-1">
+            <div className="grid grid-cols-2 gap-2 rounded-lg border border-line bg-raised p-1">
               {ticketStatuses.map((status) => {
                 const active = ticketStatus === status;
                 const Icon = status === "Closed" ? CheckCircle2 : Clock3;
@@ -202,11 +202,11 @@ export function TicketForm({
                     onClick={() => form.setValue("TicketStatus", status, { shouldDirty: true, shouldValidate: true })}
                     className={
                       status === "Closed"
-                        ? `inline-flex h-9 items-center justify-center gap-2 rounded-md text-sm font-semibold transition ${
-                            active ? "bg-emerald-500 text-white shadow-sm" : "text-emerald-700 hover:bg-emerald-50"
+                        ? `inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-medium transition ${
+                            active ? "bg-positive text-white" : "text-positive hover:bg-positive/10"
                           }`
-                        : `inline-flex h-9 items-center justify-center gap-2 rounded-md text-sm font-semibold transition ${
-                            active ? "bg-amber-400 text-[#12384f] shadow-sm" : "text-amber-700 hover:bg-amber-50"
+                        : `inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-medium transition ${
+                            active ? "bg-warning text-fg" : "text-warning hover:bg-warning/10"
                           }`
                     }
                   >
@@ -218,7 +218,7 @@ export function TicketForm({
             </div>
           </div>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Assigned engineer</span>
+            <span className="text-sm font-medium text-fg-2">Assigned engineer</span>
             {canAssign ? (
               <SelectNative {...form.register("AssignedEngineer")}>
                 <option value="">Assign engineer</option>
@@ -234,14 +234,14 @@ export function TicketForm({
             )}
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-medium text-slate-700">Assisted by</span>
+            <span className="text-sm font-medium text-fg-2">Assisted by</span>
             <Input {...form.register("AssistedBy")} placeholder="ENG-02, ENG-03" />
           </label>
           <Input type="hidden" {...form.register("Latitude")} />
           <Input type="hidden" {...form.register("Longitude")} />
         </div>
         {Object.keys(form.formState.errors).length ? (
-          <p className="text-sm text-rose-600">Please complete all required ticket fields.</p>
+          <p className="text-sm text-negative">Please complete all required ticket fields.</p>
         ) : null}
         <div className="flex justify-end">
           <Button disabled={form.formState.isSubmitting}>
@@ -251,17 +251,17 @@ export function TicketForm({
         </div>
       </div>
       <aside className="space-y-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-          <h3 className="font-semibold text-slate-950">Machine context</h3>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <h3 className="font-medium text-fg">Machine context</h3>
           {selectedMachine ? (
             <dl className="mt-3 space-y-2 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-slate-500">Warranty</dt><dd className="text-slate-900">{selectedMachine.WarrantyExpiry}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-slate-500">Last PMS</dt><dd className="text-slate-900">{selectedMachine.LastPMS}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-slate-500">Next PMS</dt><dd className="text-slate-900">{selectedMachine.NextPMS}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-slate-500">Contract</dt><dd className="text-slate-900">{selectedMachine.ContractType}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-fg-3">Warranty</dt><dd className="text-fg">{selectedMachine.WarrantyExpiry}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-fg-3">Last PMS</dt><dd className="text-fg">{selectedMachine.LastPMS}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-fg-3">Next PMS</dt><dd className="text-fg">{selectedMachine.NextPMS}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-fg-3">Contract</dt><dd className="text-fg">{selectedMachine.ContractType}</dd></div>
             </dl>
           ) : (
-            <p className="mt-2 text-sm text-slate-500">Select a customer and machine to auto-fill contract and PMS details.</p>
+            <p className="mt-2 text-sm text-fg-3">Select a customer and machine to auto-fill contract and PMS details.</p>
           )}
         </div>
         <UploadWidget

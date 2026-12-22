@@ -71,15 +71,15 @@ function eventDescription(event: AttendanceEvent) {
 }
 
 function actionClass(value: string) {
-  if (value.toLowerCase() === "accepted") return "bg-sky-50 text-sky-700 ring-sky-100";
-  if (value.toLowerCase() === "closed") return "bg-emerald-50 text-emerald-700 ring-emerald-100";
-  if (value === "In") return "bg-emerald-50 text-emerald-700 ring-emerald-100";
-  if (value === "Out") return "bg-amber-50 text-amber-700 ring-amber-100";
-  return "bg-slate-50 text-slate-700 ring-slate-100";
+  if (value.toLowerCase() === "accepted") return "bg-raised text-brand ring-line";
+  if (value.toLowerCase() === "closed") return "bg-positive/10 text-positive ring-positive/20";
+  if (value === "In") return "bg-positive/10 text-positive ring-positive/20";
+  if (value === "Out") return "bg-warning/10 text-warning ring-warning/20";
+  return "bg-raised text-fg-2 ring-line";
 }
 
 function ActionText({ children }: { children: string }) {
-  return <span className={`rounded px-1.5 py-0.5 font-semibold ring-1 ${actionClass(children)}`}>{children}</span>;
+  return <span className={`rounded px-1.5 py-0.5 font-medium ring-1 ${actionClass(children)}`}>{children}</span>;
 }
 
 function EventDetail({ event }: { event: AttendanceEvent }) {
@@ -248,11 +248,11 @@ export function AttendanceReport({
         ) : null}
       </FilterToolbar>
 
-      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
           <div className="flex items-center gap-2">
-            <CalendarDays className="size-4 text-sky-600" />
-            <p className="font-semibold text-slate-950">Monthly Attendance Matrix</p>
+            <CalendarDays className="size-4 text-brand" />
+            <p className="font-medium text-fg">Monthly Attendance Matrix</p>
           </div>
           <Badge variant="blue">
             {formatDate(dateFrom)} - {formatDate(dateTo)}
@@ -261,12 +261,12 @@ export function AttendanceReport({
         <div className="overflow-auto">
           <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
             <thead>
-              <tr className="bg-slate-50 text-xs uppercase text-slate-500">
-                <th className="sticky left-0 z-10 min-w-36 border-b border-slate-200 bg-slate-50 px-4 py-3 font-semibold">
+              <tr className="bg-raised text-xs uppercase text-fg-3">
+                <th className="sticky left-0 z-10 min-w-36 border-b border-line bg-raised px-4 py-3 font-medium">
                   Dates\Engineer
                 </th>
                 {visibleEngineers.map((engineer) => (
-                  <th key={engineer.id} className="min-w-72 border-b border-slate-200 px-4 py-3 font-semibold">
+                  <th key={engineer.id} className="min-w-72 border-b border-line px-4 py-3 font-medium">
                     {engineer.name}
                   </th>
                 ))}
@@ -275,7 +275,7 @@ export function AttendanceReport({
             <tbody>
               {days.map((date) => (
                 <tr key={date} className="align-top">
-                  <td className="sticky left-0 z-10 border-b border-slate-100 bg-white px-4 py-3 font-medium text-slate-800">
+                  <td className="sticky left-0 z-10 border-b border-line bg-surface px-4 py-3 font-medium text-fg">
                     {date}
                   </td>
                   {visibleEngineers.map((engineer) => {
@@ -283,20 +283,20 @@ export function AttendanceReport({
                     const isLeave = cellEvents.some((event) => event.type === "Leave");
                     const isPresent = cellEvents.some((event) => event.type !== "Leave");
                     return (
-                      <td key={engineer.id} className="border-b border-slate-100 px-4 py-3">
+                      <td key={engineer.id} className="border-b border-line px-4 py-3">
                         {cellEvents.length ? (
                           <div className="space-y-2">
                             {isPresent ? <Badge variant="green">Present</Badge> : null}
                             {isLeave ? <Badge variant="blue">Leave</Badge> : null}
                             {cellEvents.map((event, index) => (
-                              <p key={`${event.type}-${index}`} className="text-sm text-slate-700">
-                                <span className="font-semibold text-slate-950">{event.type}</span> - <EventDetail event={event} />
+                              <p key={`${event.type}-${index}`} className="text-sm text-fg-2">
+                                <span className="font-medium text-fg">{event.type}</span> - <EventDetail event={event} />
                                 {eventTimeLabel(event.sortAt) ? ` (${eventTimeLabel(event.sortAt)})` : ""}
                               </p>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-slate-400">-</span>
+                          <span className="text-fg-3">-</span>
                         )}
                       </td>
                     );
@@ -305,7 +305,7 @@ export function AttendanceReport({
               ))}
               {!days.length || !visibleEngineers.length ? (
                 <tr>
-                  <td colSpan={Math.max(1, visibleEngineers.length + 1)} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={Math.max(1, visibleEngineers.length + 1)} className="px-4 py-8 text-center text-sm text-fg-3">
                     No attendance rows match this filter.
                   </td>
                 </tr>

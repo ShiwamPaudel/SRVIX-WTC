@@ -23,8 +23,8 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-sky-700"></p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Dashboard</h1>
+          <p className="text-sm font-medium text-brand"></p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Dashboard</h1>
         </div>
         {userIsAdmin ? (
           <Button asChild>

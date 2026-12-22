@@ -14,18 +14,18 @@ export default async function LoginPage() {
           <div className="mb-8">
             <div className="mb-5 flex items-center gap-3">
               <Image src="/Logo - SRVIX.png" alt="SRVIX" width={180} height={48} className="h-12 w-auto max-w-[180px] object-contain" />
-              <div className="h-10 w-px bg-slate-200" />
+              <div className="h-10 w-px bg-raised" />
               <Image src="/Logo - WTC.png" alt="Web Trading Concern" width={92} height={48} className="h-12 w-auto object-contain" />
             </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-[#12384f]">SRVIX</h1>
-            <p className="mt-2 text-sm font-medium leading-6 text-slate-600">
+            <h1 className="text-3xl font-medium tracking-tight text-fg">SRVIX</h1>
+            <p className="mt-2 text-sm font-medium leading-6 text-fg-2">
               One Stop Tracking : Service | PMS | Warranty | Tickets
             </p>
           </div>
           <LoginForm />
         </div>
       </section>
-      <section className="hidden bg-[#f4fbff] p-8 text-[#12384f] lg:flex lg:flex-col lg:justify-between">
+      <section className="hidden bg-raised p-8 text-fg lg:flex lg:flex-col lg:justify-between">
         <div className="flex flex-1 items-center justify-center">
           <Image
             src="/srvix-hero.png"
@@ -38,9 +38,9 @@ export default async function LoginPage() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           {["Tickets", "PMS", "Tracking"].map((item) => (
-            <div key={item} className="rounded-lg border border-[#dbeaf3] bg-white p-4">
+            <div key={item} className="rounded-lg border border-line bg-surface p-4">
               <p className="text-sm font-medium">{item}</p>
-              <p className="mt-2 text-xs text-slate-500">Mobile-ready workflow</p>
+              <p className="mt-2 text-xs text-fg-3">Mobile-ready workflow</p>
             </div>
           ))}
         </div>

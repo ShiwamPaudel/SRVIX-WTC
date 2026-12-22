@@ -22,8 +22,8 @@ export default async function NewTicketPage({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Create Ticket</h1>
-        <p className="text-sm text-slate-500">Customer-linked machine filtering, contract autofill, GPS coordinates, and attachments.</p>
+        <h1 className="text-2xl font-medium tracking-tight text-fg">Create Ticket</h1>
+        <p className="text-sm text-fg-3">Customer-linked machine filtering, contract autofill, GPS coordinates, and attachments.</p>
       </div>
       <TicketForm customers={customers} machines={machines} engineers={engineers} initialMachineId={params.machineId} />
     </div>

@@ -60,11 +60,11 @@ export function LocationPermissionCard() {
   }
 
   return (
-    <div className="rounded-md border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-line bg-surface p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[#12384f]">Location permission</p>
-          <p className="mt-1 text-sm text-slate-500">{labelForState(permission)}</p>
+          <p className="text-sm font-medium text-fg">Location permission</p>
+          <p className="mt-1 text-sm text-fg-3">{labelForState(permission)}</p>
         </div>
         <Button type="button" variant={permission === "granted" ? "secondary" : "default"} onClick={requestLocation} disabled={checking || permission === "unsupported"}>
           <LocateFixed className="size-4" />

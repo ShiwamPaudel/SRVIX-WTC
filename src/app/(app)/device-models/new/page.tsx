@@ -9,8 +9,8 @@ export default async function NewDeviceModelPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">New device model</h1>
-        <p className="text-sm text-slate-500">Admin-only catalog entry used by installation and PMS automation.</p>
+        <h1 className="text-2xl font-medium tracking-tight text-fg">New device model</h1>
+        <p className="text-sm text-fg-3">Admin-only catalog entry used by installation and PMS automation.</p>
       </div>
       <DeviceModelForm />
     </div>

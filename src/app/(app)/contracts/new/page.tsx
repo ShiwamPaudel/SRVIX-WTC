@@ -16,8 +16,8 @@ export default async function NewContractRenewalPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#12384f]">Create Contract Renewal</h1>
-          <p className="text-sm text-slate-500">Select the institution, choose a machine, and generate the renewed coverage with PMS dates.</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Create Contract Renewal</h1>
+          <p className="text-sm text-fg-3">Select the institution, choose a machine, and generate the renewed coverage with PMS dates.</p>
         </div>
         <BackButton fallback="/contracts" />
       </div>
@@ -28,7 +28,7 @@ export default async function NewContractRenewalPage() {
         </CardHeader>
         <CardContent>
           <ContractRenewalForm customers={customers} machines={machines} />
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-fg-3">
             RRC is handled as a contract type for a specific machine. Use remarks for reagent rental commitments, pricing notes, or supply terms.
           </p>
         </CardContent>

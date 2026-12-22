@@ -25,8 +25,8 @@ export default async function EditTicketPage({ params }: { params: Promise<{ tic
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Edit Ticket</h1>
-          <p className="text-sm text-slate-500">{ticket.TicketTitle}</p>
+          <h1 className="text-2xl font-medium tracking-tight text-fg">Edit Ticket</h1>
+          <p className="text-sm text-fg-3">{ticket.TicketTitle}</p>
         </div>
         <BackButton fallback={`/tickets/${ticket.TicketID}`} />
       </div>

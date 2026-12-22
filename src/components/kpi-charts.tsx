@@ -49,12 +49,12 @@ export function KPICharts({ tickets, engineers }: { tickets: Ticket[]; engineers
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={trend}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
               <XAxis dataKey="day" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
-              <Line type="monotone" dataKey="opened" stroke="#0284c7" strokeWidth={3} />
-              <Line type="monotone" dataKey="closed" stroke="#059669" strokeWidth={3} />
+              <Line type="monotone" dataKey="opened" stroke="var(--chart-1)" strokeWidth={3} />
+              <Line type="monotone" dataKey="closed" stroke="var(--chart-2)" strokeWidth={3} />
             </LineChart>
           </ResponsiveContainer>
         </CardContent>
@@ -66,12 +66,12 @@ export function KPICharts({ tickets, engineers }: { tickets: Ticket[]; engineers
         <CardContent className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={performance}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
-              <Bar dataKey="resolved" fill="#059669" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="pending" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="resolved" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="pending" fill="var(--warning)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
