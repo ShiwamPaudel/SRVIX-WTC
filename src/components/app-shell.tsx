@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import { auth, signOut } from "@/auth";
-import { MobileNavMenu } from "@/components/mobile-nav-menu";
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { NotificationPanel } from "@/components/notification-panel";
 import { SidebarNav } from "@/components/sidebar-nav";
 import { SignOutButton } from "@/components/sign-out-button";
@@ -55,9 +55,6 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <span className="hidden text-sm text-fg-3 lg:block">{ORG_NAME}</span>
             <div className="flex items-center gap-2">
               <NotificationPanel />
-              <div className="lg:hidden">
-                <MobileNavMenu userName={name} role={role} />
-              </div>
               <form
                 className="hidden lg:block"
                 action={async () => {
@@ -70,9 +67,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1440px] px-4 pb-5 pt-5 lg:px-8 lg:pb-12 lg:pt-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-5 lg:px-8 lg:pb-12 lg:pt-8">{children}</main>
       </div>
 
+      <MobileTabBar role={role} userName={name} />
     </div>
   );
 }

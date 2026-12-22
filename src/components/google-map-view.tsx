@@ -171,24 +171,24 @@ export function GoogleMapView({ points, height = 420 }: { points: MapPoint[]; he
 
   if (failed) {
     return (
-      <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
-        <div className="grid place-items-center bg-slate-100 p-6" style={{ height }}>
+      <div className="isolate overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="grid place-items-center bg-raised p-6" style={{ height }}>
           <div className="max-w-md text-center">
-            <MapPin className="mx-auto size-8 text-sky-600" />
-            <p className="mt-3 font-semibold text-slate-950">{failed ? "Map could not load" : "No map points yet"}</p>
-            <p className="mt-1 text-sm text-slate-600">
+            <MapPin className="mx-auto size-8 text-fg-3" />
+            <p className="mt-3 font-medium text-fg">{failed ? "Map could not load" : "No map points yet"}</p>
+            <p className="mt-1 text-sm text-fg-2">
               {failed
                 ? "The OpenStreetMap viewer needs internet access to load map assets."
                 : "Engineer check-ins will appear here after a location is submitted."}
             </p>
           </div>
         </div>
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-line">
           {points.map((point) => (
             <div key={point.id} className="p-3 text-sm">
-              <p className="font-medium text-slate-800">{point.title}</p>
-              {point.subtitle ? <p className="mt-0.5 text-xs text-slate-500">{point.subtitle}</p> : null}
-              {point.description ? <p className="mt-1 text-sm text-slate-600">{point.description}</p> : null}
+              <p className="font-medium text-fg">{point.title}</p>
+              {point.subtitle ? <p className="mt-0.5 text-xs text-fg-3">{point.subtitle}</p> : null}
+              {point.description ? <p className="mt-1 text-sm text-fg-2">{point.description}</p> : null}
             </div>
           ))}
         </div>
@@ -197,9 +197,9 @@ export function GoogleMapView({ points, height = 420 }: { points: MapPoint[]; he
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-slate-200 bg-white">
-      <div ref={mapRef} style={{ height }} className="w-full bg-slate-100" />
-      {!ready ? <p className="p-3 text-sm text-slate-500">Loading map...</p> : null}
+    <div className="isolate overflow-hidden rounded-lg border border-line bg-surface">
+      <div ref={mapRef} style={{ height }} className="w-full bg-raised" />
+      {!ready ? <p className="p-3 text-sm text-fg-3">Loading map...</p> : null}
     </div>
   );
 }

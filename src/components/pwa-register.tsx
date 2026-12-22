@@ -92,14 +92,14 @@ export function PWARegister() {
   if (!showInstallPrompt) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-md border border-slate-200 bg-white p-3 shadow-xl sm:bottom-4">
+    <div className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-lg border border-line bg-surface p-3 shadow-xl lg:bottom-4">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-[#e8f7ff] text-[#0077b6]">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-raised text-brand">
           <Download className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-[#12384f]">Install SRVIX</p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-sm font-medium text-fg">Install SRVIX</p>
+          <p className="mt-1 text-sm text-fg-2">
             {showIosHelp ? "Use Share, then Add to Home Screen for a faster phone experience." : "Add SRVIX to your home screen for a faster phone experience."}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -121,7 +121,7 @@ export function PWARegister() {
           type="button"
           onClick={dismissPrompt}
           aria-label="Close install prompt"
-          className="grid size-8 shrink-0 place-items-center rounded-md text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+          className="grid size-8 shrink-0 place-items-center rounded-lg text-fg-3 transition-colors hover:bg-raised hover:text-fg-2"
         >
           <X className="size-4" />
         </button>
