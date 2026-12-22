@@ -61,15 +61,15 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-lg border border-line bg-surface p-5">
-      <label className="block space-y-2">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Email</span>
         <div className="relative">
           <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-3" />
           <Input className="pl-9" name="email" type="email" required />
         </div>
       </label>
-      <label className="block space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Password</span>
         <div className="relative">
           <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-3" />
@@ -77,10 +77,10 @@ export function LoginForm() {
         </div>
       </label>
       <label className="flex items-center gap-2 text-sm text-fg-2">
-        <input className="size-4 rounded border-line-strong" type="checkbox" defaultChecked />
+        <input className="size-4 rounded border-line-strong accent-brand" type="checkbox" defaultChecked />
         Remember this device
       </label>
-      <Button className="w-full" disabled={loading}>
+      <Button className="mt-2 h-11 w-full" disabled={loading}>
         {loading ? "Signing in..." : "Sign in"}
       </Button>
     </form>

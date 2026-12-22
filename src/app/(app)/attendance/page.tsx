@@ -2,6 +2,7 @@ import { AttendanceReport } from "@/components/attendance-report";
 import { LeaveRequestForm } from "@/components/leave-request-form";
 import { MapAutoRefresh } from "@/components/map-auto-refresh";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { attendanceReportData, monthStartInAppTimeZone, todayInAppTimeZone } from "@/lib/attendance";
 
 export const dynamic = "force-dynamic";
@@ -16,14 +17,14 @@ export default async function AttendancePage() {
   return (
     <div className="space-y-5">
       <MapAutoRefresh />
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">Attendance</h1>
-        <p className="text-sm text-fg-3">
-          {canViewAll
+      <PageHeader
+        title="Attendance"
+        description={
+          canViewAll
             ? "Daily, Weekly & Monthly Reporting with Attendance, Location Logs & Leave Traking of Engineers."
-            : "Your attendance only. A day is present when you accepted or closed an assigned ticket, or sent a location."}
-        </p>
-      </div>
+            : "Your attendance only. A day is present when you accepted or closed an assigned ticket, or sent a location."
+        }
+      />
       {session?.user.engineerId ? <LeaveRequestForm /> : null}
       <AttendanceReport
         engineers={report.engineers}

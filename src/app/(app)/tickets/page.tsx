@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Plus, X } from "lucide-react";
 import { auth } from "@/auth";
+import { EmptyState, PageHeader } from "@/components/page";
 import { FilterField, FilterSummary, FilterToolbar, filterInputClass, filterSelectClass } from "@/components/filter-toolbar";
 import { LiveFilterForm } from "@/components/live-filter-form";
 import { TicketExportButton } from "@/components/ticket-export-button";
-import { TicketCard } from "@/components/ticket-card";
+import { TicketList } from "@/components/ticket-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectNative } from "@/components/ui/select";
@@ -81,18 +82,21 @@ export default async function TicketsPage({
   ].filter(Boolean).length;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Tickets</h1>
-          <p className="text-sm text-fg-3">Search, filter, assign, and track complaint resolution.</p>
-        </div>
-        {userIsAdmin ? (
-          <Button asChild>
-            <Link href="/tickets/new"><Plus className="size-4" />New ticket</Link>
-          </Button>
-        ) : null}
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Tickets"
+        description="Search, filter, assign, and track complaint resolution."
+        actions={
+          userIsAdmin ? (
+            <Button asChild>
+              <Link href="/tickets/new">
+                <Plus className="size-4" />
+                New ticket
+              </Link>
+            </Button>
+          ) : null
+        }
+      />
       <LiveFilterForm>
         <FilterToolbar
           summary={
@@ -113,7 +117,7 @@ export default async function TicketsPage({
             </>
           }
         >
-          <FilterField label="Search" className="min-w-64 flex-1">
+          <FilterField label="Search" className="sm:min-w-64 sm:flex-1">
             <Input className={filterInputClass} name="q" placeholder="Ticket, customer, device..." defaultValue={params.q} />
           </FilterField>
           <FilterField label="Status">
@@ -161,10 +165,7 @@ export default async function TicketsPage({
           </FilterField>
         </FilterToolbar>
       </LiveFilterForm>
-      <div className="space-y-3">
-        {filtered.map((ticket) => <TicketCard key={ticket.TicketID} ticket={ticket} />)}
-        {!filtered.length ? <p className="rounded-lg bg-surface p-5 text-sm text-fg-3">No tickets matched your filters.</p> : null}
-      </div>
+      {filtered.length ? <TicketList tickets={filtered} /> : <EmptyState title="No tickets matched your filters." />}
     </div>
   );
 }

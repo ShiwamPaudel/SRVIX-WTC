@@ -71,7 +71,7 @@ function eventDescription(event: AttendanceEvent) {
 }
 
 function actionClass(value: string) {
-  if (value.toLowerCase() === "accepted") return "bg-raised text-brand ring-line";
+  if (value.toLowerCase() === "accepted") return "bg-accent-soft text-accent ring-accent/20";
   if (value.toLowerCase() === "closed") return "bg-positive/10 text-positive ring-positive/20";
   if (value === "In") return "bg-positive/10 text-positive ring-positive/20";
   if (value === "Out") return "bg-warning/10 text-warning ring-warning/20";
@@ -248,10 +248,10 @@ export function AttendanceReport({
         ) : null}
       </FilterToolbar>
 
-      <div className="overflow-hidden rounded-lg border border-line bg-surface">
+      <div className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
           <div className="flex items-center gap-2">
-            <CalendarDays className="size-4 text-brand" />
+            <CalendarDays className="size-4 text-fg-3" />
             <p className="font-medium text-fg">Monthly Attendance Matrix</p>
           </div>
           <Badge variant="blue">
@@ -261,7 +261,7 @@ export function AttendanceReport({
         <div className="overflow-auto">
           <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
             <thead>
-              <tr className="bg-raised text-xs uppercase text-fg-3">
+              <tr className="bg-raised text-xs text-fg-3">
                 <th className="sticky left-0 z-10 min-w-36 border-b border-line bg-raised px-4 py-3 font-medium">
                   Dates\Engineer
                 </th>
@@ -275,7 +275,7 @@ export function AttendanceReport({
             <tbody>
               {days.map((date) => (
                 <tr key={date} className="align-top">
-                  <td className="sticky left-0 z-10 border-b border-line bg-surface px-4 py-3 font-medium text-fg">
+                  <td className="sticky left-0 z-10 whitespace-nowrap border-b border-line bg-surface px-4 py-3 font-medium text-fg">
                     {date}
                   </td>
                   {visibleEngineers.map((engineer) => {

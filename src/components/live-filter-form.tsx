@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 export function LiveFilterForm({
@@ -63,7 +62,7 @@ export function LiveFilterForm({
   }, [debounceMs, pathname, router]);
 
   return (
-    <div className="space-y-2">
+    <div>
       <form
         ref={formRef}
         className={cn(className)}
@@ -75,13 +74,7 @@ export function LiveFilterForm({
         {children}
       </form>
       {busy ? (
-        <div className="grid gap-2 rounded-lg border border-line bg-surface p-3" role="status" aria-live="polite">
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-3 w-24 bg-raised" />
-            <Skeleton className="h-3 flex-1 bg-raised" />
-          </div>
-          <Skeleton className="h-2 w-full bg-raised" />
-        </div>
+        <div className="fixed inset-x-0 top-0 z-50 h-0.5 animate-pulse bg-brand/60" role="status" aria-label="Updating results" />
       ) : null}
     </div>
   );

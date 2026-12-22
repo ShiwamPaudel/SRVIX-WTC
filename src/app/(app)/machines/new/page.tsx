@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page";
 import { MachineForm } from "@/components/machine-form";
 import { dataService } from "@/lib/turso/service";
 
@@ -6,12 +7,7 @@ export default async function NewMachinePage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">New machine</h1>
-        <p className="text-sm text-fg-3">
-          Add an installed machine and generate PMS rows from warranty and service frequency.
-        </p>
-      </div>
+      <PageHeader title="New machine" description="Add an installed machine and generate PMS rows from warranty and service frequency." />
       <MachineForm customers={customers} deviceModels={deviceModels} />
     </div>
   );

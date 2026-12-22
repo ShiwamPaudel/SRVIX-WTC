@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, X } from "lucide-react";
+import { EmptyState } from "@/components/page";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,17 +46,17 @@ export function LeaveRequestsAdmin({ initialRequests }: { initialRequests: Leave
   }
 
   return (
-    <section className="space-y-3">
+    <section className="flex flex-col gap-3">
       <div>
-        <h2 className="text-lg font-medium text-fg">Leave Requests</h2>
+        <h2 className="text-[15px] font-medium text-fg">Leave Requests</h2>
         <p className="text-sm text-fg-3">Approve or reject engineer leave requests.</p>
       </div>
       <div className="grid gap-3">
         {requests.map((request) => (
-          <div key={request.LeaveRequestID} className="rounded-lg border border-line bg-surface p-4">
+          <div key={request.LeaveRequestID} className="rounded-xl border border-line bg-surface p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-fg">{request.EngineerName}</p>
+                <p className="text-sm font-medium text-fg">{request.EngineerName}</p>
                 <p className="text-sm text-fg-3">
                   {formatDate(request.LeaveDate)} requested {formatDateTime(request.CreatedAt)}
                 </p>
@@ -98,9 +99,7 @@ export function LeaveRequestsAdmin({ initialRequests }: { initialRequests: Leave
           </div>
         ))}
         {!requests.length ? (
-          <div className="rounded-lg border border-line bg-surface p-6 text-center text-sm text-fg-3">
-            No leave requests yet.
-          </div>
+          <EmptyState title="No leave requests yet." />
         ) : null}
       </div>
     </section>

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Building2, CalendarCheck, Cpu, ImageIcon, MapPin, Plus, X } from "lucide-react";
+import { Building2, Cpu, ImageIcon, Plus, X } from "lucide-react";
 import { auth } from "@/auth";
 import { FilterField, FilterSummary, FilterToolbar, filterInputClass } from "@/components/filter-toolbar";
 import { LiveFilterForm } from "@/components/live-filter-form";
-import { Badge } from "@/components/ui/badge";
+import { EmptyState, PageHeader, StatusDot } from "@/components/page";
+import { ContractBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { isAdmin } from "@/lib/permissions";
@@ -22,21 +23,19 @@ type MachineWithContext = Machine & {
 function MachinePhoto({ machine }: { machine: Machine }) {
   if (machine.ImageURL) {
     return (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={machine.ImageURL}
         alt={`${machine.DeviceName} ${machine.Model}`}
-        className="h-full w-full object-cover"
+        className="size-10 shrink-0 rounded-lg border border-line bg-raised object-cover"
       />
     );
   }
 
   return (
-    <div className="grid h-full w-full place-items-center bg-raised text-fg-3">
-      <div className="text-center">
-        <ImageIcon className="mx-auto size-8" />
-        <p className="mt-2 text-xs font-medium text-fg-3">No photo</p>
-      </div>
-    </div>
+    <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-raised text-fg-3" title="No photo">
+      <ImageIcon className="size-4" strokeWidth={1.75} />
+    </span>
   );
 }
 
@@ -118,37 +117,35 @@ export default async function MachinesPage({
   const customerSuggestions = Array.from(new Set(customers.map((customer) => customer.HospitalName).filter(Boolean))).sort();
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Machines</h1>
-          <p className="text-sm text-fg-3">
-            Lookup installed equipment by institution, device, model, serial number, contract, and ticket history.
-          </p>
-        </div>
-        {userIsAdmin ? (
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="secondary">
-              <Link href="/customers/new">
-                <Building2 className="size-4" />
-                New customer
-              </Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/device-models/new">
-                <Cpu className="size-4" />
-                New model
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link href="/machines/new">
-                <Plus className="size-4" />
-                New installation
-              </Link>
-            </Button>
-          </div>
-        ) : null}
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Machines"
+        description="Lookup installed equipment by institution, device, model, serial number, contract, and ticket history."
+        actions={
+          userIsAdmin ? (
+            <>
+              <Button asChild variant="secondary">
+                <Link href="/customers/new">
+                  <Building2 className="size-4" />
+                  New customer
+                </Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link href="/device-models/new">
+                  <Cpu className="size-4" />
+                  New model
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href="/machines/new">
+                  <Plus className="size-4" />
+                  New installation
+                </Link>
+              </Button>
+            </>
+          ) : null
+        }
+      />
 
       <LiveFilterForm>
         <FilterToolbar
@@ -167,7 +164,7 @@ export default async function MachinesPage({
             </Button>
           }
         >
-          <FilterField label="Search" className="min-w-72 flex-1">
+          <FilterField label="Search" className="sm:min-w-80 sm:flex-1">
             <Input
               className={filterInputClass}
               name="q"
@@ -184,111 +181,78 @@ export default async function MachinesPage({
         </FilterToolbar>
       </LiveFilterForm>
 
-      <div className="space-y-5">
-        {grouped.map(({ customer, machines }) => (
-          <section key={customer.CustomerID} className="space-y-3">
-            <div className="flex flex-col gap-2 border-b border-line pb-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Building2 className="size-5 text-brand" />
-                  <h2 className="text-lg font-medium text-fg">{customer.HospitalName}</h2>
-                </div>
-                <p className="mt-1 text-sm text-fg-3">
-                  {customer.Department ? `${customer.Department} - ` : ""}
-                  {customer.Address || customer.District || customer.Phone}
-                </p>
-              </div>
-              <Badge variant="blue">{machines.length} machines</Badge>
-            </div>
-
-            <div className="grid gap-4 xl:grid-cols-2">
-              {machines.map((machine) => (
+      {grouped.map(({ customer, machines }) => (
+        <section key={customer.CustomerID} className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
+            <h2 className="text-[15px] font-medium text-fg">{customer.HospitalName}</h2>
+            <p className="text-xs text-fg-3">
+              {[
+                `${customer.Department ? `${customer.Department} - ` : ""}${customer.Address || customer.District || customer.Phone || ""}`,
+                `${machines.length} machines`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+            {machines.map((machine) => (
+              <li key={machine.MachineID}>
                 <Link
-                  key={machine.MachineID}
                   href={`/machines/${machine.MachineID}`}
-                  className="grid overflow-hidden rounded-lg border border-line bg-surface sm:grid-cols-[168px_1fr]"
+                  className="grid gap-2 px-4 py-3.5 transition-colors duration-150 hover:bg-raised/60 md:grid-cols-[minmax(0,1fr)_170px_150px_140px] md:items-center md:gap-4 md:px-5"
                 >
-                  <div className="aspect-[4/3] sm:aspect-auto sm:min-h-full">
+                  <div className="flex min-w-0 items-center gap-3">
                     <MachinePhoto machine={machine} />
-                  </div>
-                  <div className="space-y-4 p-4">
-                    <div>
-                      <h3 className="text-base font-medium text-fg">
-                        {machine.DeviceName || "Unnamed device"}
-                      </h3>
-                      <p className="text-sm text-fg-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-fg">{machine.DeviceName || "Unnamed device"}</p>
+                      <p className="truncate text-xs text-fg-3">
                         {[machine.Brand, machine.Model, machine.SerialNumber].filter(Boolean).join(" - ")}
                       </p>
+                      <p className="truncate text-xs text-fg-3">
+                        {[machine.Department, machine.customerAddress || machine.customerDistrict || "Location not set"].filter(Boolean).join(" - ")}
+                      </p>
                     </div>
-
-                    <div className="grid gap-2 text-sm sm:grid-cols-2">
-                      <div className="flex items-start gap-2">
-                        <MapPin className="mt-0.5 size-4 text-fg-3" />
-                        <div>
-                          <p className="font-medium text-fg-2">{machine.customerName}</p>
-                          <p className="text-fg-3">
-                            {[machine.Department, machine.customerAddress || machine.customerDistrict || "Location not set"]
-                              .filter(Boolean)
-                              .join(" - ")}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CalendarCheck className="mt-0.5 size-4 text-fg-3" />
-                        <div>
-                          <p className="font-medium text-fg-2">Next PMS {machine.NextPMS || "not set"}</p>
-                          <p className="text-fg-3">Last PMS {machine.LastPMS || "not set"}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid gap-2 rounded-lg bg-raised p-3 text-sm sm:grid-cols-3">
-                      <div>
-                        <p className="text-fg-3">Contract</p>
-                        <p className="font-medium text-fg">{machine.ContractType || "Not set"}</p>
-                      </div>
-                      <div>
-                        <p className="text-fg-3">Warranty</p>
-                        <p className="font-medium text-fg">{machine.WarrantyExpiry || "Not set"}</p>
-                      </div>
-                      <div>
-                        <p className="text-fg-3">Tickets</p>
-                        <p className="font-medium text-fg">
-                          {machine.openTickets.length} open / {machine.ticketCount} total
-                        </p>
-                      </div>
-                    </div>
-
-                    {machine.openTickets.length ? (
-                      <div className="space-y-2">
-                        <p className="text-xs font-medium uppercase text-fg-3">Pending ticket context</p>
-                        {machine.openTickets.slice(0, 2).map((ticket) => (
-                          <Link
-                            key={ticket.TicketID}
-                            href={`/tickets/${ticket.TicketID}`}
-                            className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 text-sm transition hover:border-line-strong hover:bg-raised"
-                          >
-                            <span className="font-medium text-fg">{ticket.TicketTitle}</span>
-                            <Badge variant="amber">{ticket.TicketStatus}</Badge>
-                          </Link>
-                        ))}
-                      </div>
-                    ) : null}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:contents">
+                    <span className="flex flex-col gap-0.5">
+                      {machine.ContractType ? <ContractBadge contract={machine.ContractType} /> : <StatusDot tone="grey">Not set</StatusDot>}
+                      <span className="text-xs text-fg-3">Warranty {machine.WarrantyExpiry || "Not set"}</span>
+                    </span>
+                    <span className="flex flex-col gap-0.5 text-xs text-fg-3 md:text-sm">
+                      <span className="md:text-fg-2">Next PMS {machine.NextPMS || "not set"}</span>
+                      <span className="text-xs text-fg-3">Last PMS {machine.LastPMS || "not set"}</span>
+                    </span>
+                    <span className="md:text-right">
+                      <StatusDot tone={machine.openTickets.length ? "amber" : "grey"}>
+                        {machine.openTickets.length} open / {machine.ticketCount} total
+                      </StatusDot>
+                    </span>
                   </div>
                 </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+                {machine.openTickets.length ? (
+                  <div className="flex flex-col gap-1 px-4 pb-3 md:pl-[4.25rem] md:pr-5">
+                    <p className="text-xs text-fg-3">Pending ticket context</p>
+                    {machine.openTickets.slice(0, 2).map((ticket) => (
+                      <Link
+                        key={ticket.TicketID}
+                        href={`/tickets/${ticket.TicketID}`}
+                        className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 text-sm transition-colors hover:border-line-strong hover:bg-raised"
+                      >
+                        <span className="truncate text-fg">{ticket.TicketTitle}</span>
+                        <StatusDot tone="amber">{ticket.TicketStatus}</StatusDot>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
-        {!filtered.length ? (
-          <div className="rounded-lg border border-line bg-surface p-8 text-center">
-            <Cpu className="mx-auto size-10 text-fg-3" />
-            <h2 className="mt-3 text-lg font-medium text-fg">No equipment matched</h2>
-            <p className="mt-1 text-sm text-fg-3">Try another institution, device name, model, or serial number.</p>
-          </div>
-        ) : null}
-      </div>
+      {!filtered.length ? (
+        <EmptyState title="No equipment matched">Try another institution, device name, model, or serial number.</EmptyState>
+      ) : null}
     </div>
   );
 }

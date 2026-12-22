@@ -1,57 +1,61 @@
 import Link from "next/link";
-import { Clock, ImageIcon, MapPin, UserRound, Wrench } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ImageIcon } from "lucide-react";
 import { ContractBadge, StatusBadge } from "@/components/status-badge";
 import { formatDate, minutesAgo } from "@/lib/utils";
 import type { TicketWithRelations } from "@/types/service";
 
-export function TicketCard({ ticket }: { ticket: TicketWithRelations }) {
+/** Compact ticket rows in one bordered list. The problem description lives on the ticket page. */
+export function TicketList({ tickets }: { tickets: TicketWithRelations[] }) {
   return (
-    <Link href={`/tickets/${ticket.TicketID}`} className="block">
-      <Card className="transition">
-        <CardContent className="p-4">
-          <div className="grid gap-4 lg:grid-cols-[1fr_220px_auto] lg:items-center">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge status={ticket.TicketStatus} />
-              </div>
-              <h3 className="mt-2 text-base font-medium text-fg">{ticket.TicketTitle}</h3>
-              <p className="mt-1 line-clamp-2 text-sm text-fg-2">{ticket.ProblemDescription}</p>
-            </div>
-            <div className="flex h-24 w-full max-w-[220px] items-center justify-center overflow-hidden rounded-lg border border-line bg-raised lg:w-[220px]">
-              {ticket.machine?.ImageURL ? (
-                <img src={ticket.machine.ImageURL} alt={ticket.machine.Model || "Machine"} className="h-full w-full object-contain" />
-              ) : (
-                <div className="flex flex-col items-center gap-1 text-fg-3">
-                  <ImageIcon className="size-5" />
-                  <span className="text-xs font-medium">Machine Photo</span>
-                </div>
-              )}
-            </div>
-            <div className="flex justify-start lg:justify-end">
-              <ContractBadge contract={ticket.ContractType} />
-            </div>
-          </div>
-          <div className="mt-4 grid gap-2 text-sm text-fg-2 sm:grid-cols-2 xl:grid-cols-4">
-            <span className="flex items-center gap-2">
-              <MapPin className="size-4 text-fg-3" />
-              {ticket.customer?.HospitalName ?? "Customer not linked"}
-            </span>
-            <span className="flex items-center gap-2">
-              <UserRound className="size-4 text-fg-3" />
-              {ticket.engineer?.EngineerName ?? "Engineer not assigned"}
-            </span>
-            <span className="flex items-center gap-2">
-              <Wrench className="size-4 text-fg-3" />
-              {ticket.machine?.DeviceName ?? "Machine not linked"}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="size-4 text-fg-3" />
-              {formatDate(ticket.VisitDate)} - {minutesAgo(ticket.LastUpdated)}
-            </span>
-          </div>
-        </CardContent>
-      </Card>
+    <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+      {tickets.map((ticket) => (
+        <li key={ticket.TicketID}>
+          <TicketCard ticket={ticket} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TicketCard({ ticket }: { ticket: TicketWithRelations }) {
+  const customer = ticket.customer?.HospitalName ?? "Customer not linked";
+  const machine = ticket.machine?.DeviceName ?? "Machine not linked";
+  const engineer = ticket.engineer?.EngineerName ?? "Engineer not assigned";
+  const when = `${formatDate(ticket.VisitDate)} - ${minutesAgo(ticket.LastUpdated)}`;
+
+  return (
+    <Link
+      href={`/tickets/${ticket.TicketID}`}
+      className="grid gap-2 px-4 py-3.5 transition-colors duration-150 hover:bg-raised/60 md:grid-cols-[minmax(0,1fr)_170px_150px_auto] md:items-center md:gap-4 md:px-5"
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        {ticket.machine?.ImageURL ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={ticket.machine.ImageURL} alt={ticket.machine.Model || "Machine"} className="size-10 shrink-0 rounded-lg border border-line bg-raised object-contain" />
+        ) : (
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-raised text-fg-3" aria-hidden>
+            <ImageIcon className="size-4" strokeWidth={1.75} />
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-fg">{ticket.TicketTitle}</p>
+          <p className="mt-0.5 truncate text-xs text-fg-3">
+            {customer} · {machine}
+          </p>
+        </div>
+      </div>
+      <p className="hidden truncate text-sm text-fg-2 md:block">{engineer}</p>
+      <p className="hidden truncate text-sm tabular text-fg-2 md:block" title={when}>
+        {formatDate(ticket.VisitDate)}
+        <span className="block truncate text-xs text-fg-3">{minutesAgo(ticket.LastUpdated)}</span>
+      </p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:justify-end">
+        <StatusBadge status={ticket.TicketStatus} />
+        <ContractBadge contract={ticket.ContractType} />
+        <span className="w-full truncate text-xs text-fg-3 md:hidden">
+          {engineer} · {when}
+        </span>
+      </div>
     </Link>
   );
 }

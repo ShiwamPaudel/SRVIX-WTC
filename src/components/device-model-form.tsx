@@ -44,24 +44,24 @@ export function DeviceModelForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
-      <label className="space-y-2">
+    <form onSubmit={onSubmit} className="grid gap-4 rounded-xl border border-line bg-surface p-5 lg:grid-cols-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Brand name</span>
         <Input name="BrandName" required />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Model</span>
         <Input name="Model" required />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">PMS frequency in days</span>
         <Input name="PMSFrequency" type="number" min="1" required />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Image URL</span>
         <Input name="ImageURL" placeholder="Optional public image URL" />
       </label>
-      <div className="flex justify-end lg:col-span-2">
+      <div className="flex justify-end border-t border-line pt-4 lg:col-span-2">
         <Button disabled={isSubmitting}>
           <Save className="size-4" />
           {isSubmitting ? "Saving..." : "Save model"}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UserPlus } from "lucide-react";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { EngineerCard } from "@/components/engineer-card";
 import { LeaveRequestsAdmin } from "@/components/leave-requests-admin";
 import { Button } from "@/components/ui/button";
@@ -23,22 +24,19 @@ export default async function EngineersPage() {
   const resignedCount = engineers.filter(isEngineerResigned).length;
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Engineers</h1>
-          <p className="text-sm text-fg-3">
-            Engineer Accounts and Leave Requests Approval / Rejection
-            {resignedCount ? ` - ${resignedCount} resigned` : ""}
-          </p>
-        </div>
-        <Button asChild>
-          <Link href="/engineers/new">
-            <UserPlus className="size-4" />
-            New Engineer
-          </Link>
-        </Button>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader
+        title="Engineers"
+        description={`Engineer Accounts and Leave Requests Approval / Rejection${resignedCount ? ` - ${resignedCount} resigned` : ""}`}
+        actions={
+          <Button asChild>
+            <Link href="/engineers/new">
+              <UserPlus className="size-4" />
+              New Engineer
+            </Link>
+          </Button>
+        }
+      />
       <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
         {orderedEngineers.map((engineer) => (
           <EngineerCard key={engineer.EngineerID} engineer={engineer} canManage={canManage} />

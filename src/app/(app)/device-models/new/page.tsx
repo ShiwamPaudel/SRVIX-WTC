@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { DeviceModelForm } from "@/components/device-model-form";
 
 export default async function NewDeviceModelPage() {
@@ -8,10 +9,7 @@ export default async function NewDeviceModelPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">New device model</h1>
-        <p className="text-sm text-fg-3">Admin-only catalog entry used by installation and PMS automation.</p>
-      </div>
+      <PageHeader title="New device model" description="Admin-only catalog entry used by installation and PMS automation." />
       <DeviceModelForm />
     </div>
   );

@@ -96,8 +96,8 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 xl:grid-cols-[1fr_340px]">
-      <div className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
-        <label className="space-y-2 lg:col-span-2">
+      <div className="grid gap-4 rounded-xl border border-line bg-surface p-5 lg:grid-cols-2">
+        <label className="flex flex-col gap-1.5 lg:col-span-2">
           <span className="text-sm font-medium text-fg-2">Customer / institution</span>
           <SelectNative name="CustomerID" required>
             <option value="">Select customer</option>
@@ -108,11 +108,11 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
             ))}
           </SelectNative>
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Department / installed location</span>
           <Input name="Department" placeholder="ICU, OT, Radiology..." />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Device model</span>
           <SelectNative name="ModelID" required value={modelId} onChange={(event) => setModelId(event.target.value)}>
             <option value="">Select model</option>
@@ -123,19 +123,19 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
             ))}
           </SelectNative>
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Brand</span>
           <Input value={selectedModel?.BrandName ?? ""} readOnly placeholder="Auto-filled from model" />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">PMS frequency</span>
           <Input value={selectedModel?.PMSFrequency ? `${selectedModel.PMSFrequency} days` : ""} readOnly placeholder="Auto-filled" />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Serial number</span>
           <Input name="SerialNumber" required />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Installation date</span>
           <Input
             name="InstallationDate"
@@ -145,7 +145,7 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
             onChange={(event) => setInstallationDate(event.target.value)}
           />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Warranty in years</span>
           <Input
             name="WarrantyYears"
@@ -157,15 +157,15 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
             onChange={(event) => setWarrantyYears(event.target.value)}
           />
         </label>
-        <label className="space-y-2 lg:col-span-2">
+        <label className="flex flex-col gap-1.5 lg:col-span-2">
           <span className="text-sm font-medium text-fg-2">Photo URL override</span>
           <Input name="ImageURL" placeholder="Optional public image URL" />
         </label>
-        <label className="space-y-2 lg:col-span-2">
+        <label className="flex flex-col gap-1.5 lg:col-span-2">
           <span className="text-sm font-medium text-fg-2">Remarks</span>
           <Textarea name="Remarks" />
         </label>
-        <div className="flex justify-end lg:col-span-2">
+        <div className="flex justify-end border-t border-line pt-4 lg:col-span-2">
           <Button disabled={isSubmitting}>
             <Save className="size-4" />
             {isSubmitting ? "Saving..." : "Save installation"}
@@ -174,9 +174,9 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
       </div>
 
       <aside className="space-y-4">
-        <div className="rounded-lg border border-line bg-surface p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <div className="flex items-center gap-2">
-            <CalendarDays className="size-5 text-brand" />
+            <CalendarDays className="size-4 text-fg-3" />
             <h2 className="font-medium text-fg">Auto calculation</h2>
           </div>
           <dl className="mt-4 space-y-3 text-sm">
@@ -189,7 +189,7 @@ export function MachineForm({ customers, deviceModels }: { customers: Customer[]
               <dd className="mt-2 space-y-1">
                 {preview.pmsDates.length ? (
                   preview.pmsDates.map((date) => (
-                    <span key={date} className="mr-2 inline-flex rounded-full bg-raised px-2.5 py-1 text-xs font-medium text-brand">
+                    <span key={date} className="mr-2 inline-flex rounded-md bg-raised px-2 py-0.5 text-xs font-medium tabular text-fg-2">
                       {date}
                     </span>
                   ))

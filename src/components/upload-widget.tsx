@@ -71,7 +71,7 @@ export function UploadWidget({
   }
 
   return (
-    <div className="rounded-lg border border-dashed border-line-strong bg-surface p-4">
+    <div className="rounded-xl border border-dashed border-line-strong bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-medium text-fg">{title}</p>
@@ -89,7 +89,7 @@ export function UploadWidget({
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {urls.map((url) => (
             <div key={url} className="flex items-center justify-between rounded-lg bg-raised px-3 py-2 text-sm">
-              <a className="truncate text-brand" href={url} target="_blank" rel="noreferrer">
+              <a className="truncate text-fg underline-offset-2 hover:underline" href={url} target="_blank" rel="noreferrer">
                 {url}
               </a>
               {canRemove ? (

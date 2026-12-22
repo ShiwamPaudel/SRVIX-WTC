@@ -1,13 +1,11 @@
+import { PageHeader } from "@/components/page";
 import { EngineerAccountForm } from "@/components/engineer-account-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function NewEngineerPage() {
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">Create Engineer Account</h1>
-        <p className="text-sm text-fg-3">Create the field engineer profile and login access in one step.</p>
-      </div>
+      <PageHeader title="Create Engineer Account" description="Create the field engineer profile and login access in one step." />
       <Card>
         <CardHeader>
           <CardTitle>Engineer Details</CardTitle>

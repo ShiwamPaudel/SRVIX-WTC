@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Cpu, ExternalLink, ImageIcon, Send } from "lucide-react";
+import { CheckCircle2, ExternalLink, ImageIcon, Send } from "lucide-react";
 import { auth } from "@/auth";
+import { EmptyState, PageHeader, StatusDot } from "@/components/page";
 import {
   closeServiceCenterTask,
   deployServiceCenterMachine,
@@ -16,7 +17,6 @@ import {
 import { isAdmin } from "@/lib/permissions";
 import { dataService } from "@/lib/turso/service";
 import { formatDateTime } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,10 +25,10 @@ import { ServiceCenterTaskForm } from "@/components/service-center-task-form";
 
 export const dynamic = "force-dynamic";
 
-function statusVariant(status: string) {
+function statusTone(status: string) {
   if (status === SERVICE_CENTER_REPAIRED_STATUS) return "green";
   if (status === "Under Repair") return "amber";
-  return "blue";
+  return "teal";
 }
 
 function DevicePhoto({ machine }: { machine: { ImageURL?: string; DeviceName?: string; Model?: string } }) {
@@ -75,13 +75,10 @@ export default async function ServiceCenterPage() {
     .sort((a, b) => b.movement.ReceivedAt.localeCompare(a.movement.ReceivedAt));
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">Service Center</h1>
-        <p className="text-sm text-fg-3">Machines currently inside the service center and the work done on them.</p>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader title="Service Center" description="Machines currently inside the service center and the work done on them." />
 
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         {rows.map(({ machine, movement, tasks }) => {
           const recentTasks = [...tasks].sort((a, b) => (b.ClosedAt || b.CreatedAt).localeCompare(a.ClosedAt || a.CreatedAt));
           const canCreateTask = Boolean(currentEngineerId);
@@ -98,8 +95,8 @@ export default async function ServiceCenterPage() {
                   </p>
                   <p className="mt-1 text-xs text-fg-3">Received {formatDateTime(movement.ReceivedAt)}</p>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant={statusVariant(movement.Status)}>{movement.Status || "In Service Center"}</Badge>
+                <div className="flex flex-wrap items-center gap-3">
+                  <StatusDot tone={statusTone(movement.Status)}>{movement.Status || "In Service Center"}</StatusDot>
                   <Button asChild variant="secondary" size="sm">
                     <Link href={`/machines/${machine.MachineID}`}>
                       <ExternalLink className="size-4" />
@@ -120,18 +117,18 @@ export default async function ServiceCenterPage() {
                   </div>
                 </Link>
 
-                <div className="space-y-3">
+                <div className="flex flex-col divide-y divide-line">
                   {recentTasks.length ? (
                     recentTasks.slice(0, 4).map((task) => (
-                      <div key={task.TaskID} className="rounded-lg border border-line p-3">
+                      <div key={task.TaskID} className="py-3 first:pt-0 last:pb-0">
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                          <div>
-                            <p className="font-medium text-fg">{task.Title}</p>
-                            <p className="text-sm text-fg-3">
+                          <div className="min-w-0">
+                            <p className="text-sm text-fg">{task.Title}</p>
+                            <p className="text-xs text-fg-3">
                               {task.EngineerName || task.EngineerID} - {task.Status === "Closed" ? `Closed ${formatDateTime(task.ClosedAt)}` : `Started ${formatDateTime(task.CreatedAt)}`}
                             </p>
                           </div>
-                          <Badge variant={task.Status === "Closed" ? "green" : "amber"}>{task.Status}</Badge>
+                          <StatusDot tone={task.Status === "Closed" ? "green" : "amber"}>{task.Status}</StatusDot>
                         </div>
                         {task.Remarks || task.ClosedRemarks ? (
                           <p className="mt-2 text-sm text-fg-2">{task.ClosedRemarks || task.Remarks}</p>
@@ -149,7 +146,7 @@ export default async function ServiceCenterPage() {
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-lg bg-raised p-4 text-sm text-fg-3">No tasks yet.</div>
+                    <p className="text-sm text-fg-3">No tasks yet.</p>
                   )}
                 </div>
 
@@ -169,10 +166,7 @@ export default async function ServiceCenterPage() {
 
                   {userIsAdmin ? (
                     <div className="space-y-3 rounded-lg border border-line p-3">
-                      <div className="flex items-center gap-2">
-                        <Cpu className="size-4 text-brand" />
-                        <p className="font-medium text-fg">Admin</p>
-                      </div>
+                      <p className="text-xs text-fg-3">Admin</p>
                       <form action={markServiceCenterRepaired}>
                         <input type="hidden" name="movementId" value={movement.MovementID} />
                         <Button variant="secondary" size="sm" className="w-full justify-center" disabled={movement.Status === SERVICE_CENTER_REPAIRED_STATUS}>
@@ -206,11 +200,7 @@ export default async function ServiceCenterPage() {
         })}
 
         {!rows.length ? (
-          <div className="rounded-lg border border-line bg-surface p-8 text-center">
-            <Cpu className="mx-auto size-10 text-fg-3" />
-            <h2 className="mt-3 text-lg font-medium text-fg">No machines in the service center</h2>
-            <p className="mt-1 text-sm text-fg-3">Returned machines will appear here.</p>
-          </div>
+          <EmptyState title="No machines in the service center">Returned machines will appear here.</EmptyState>
         ) : null}
       </div>
     </div>

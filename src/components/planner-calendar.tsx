@@ -368,7 +368,7 @@ export function PlannerCalendar({
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-7 border-l border-t border-line text-center text-xs font-medium uppercase text-fg-3">
+            <div className="grid grid-cols-7 border-l border-t border-line text-center text-xs font-medium text-fg-3">
               {weekDays.map((day, index) => (
                 <div key={day} className={cn("border-b border-r border-line bg-raised px-2 py-2", (index === 0 || index === 6) && "bg-negative/10 text-negative")}>
                   {day}
@@ -387,15 +387,15 @@ export function PlannerCalendar({
                     onClick={() => setSelectedDate(key)}
                     className={cn(
                       "min-h-28 border-b border-r border-line bg-surface p-2 text-left align-top transition hover:bg-raised",
-                      isWeekend && "bg-negative/5 hover:bg-negative/5",
+                      isWeekend && "bg-negative/[0.04] hover:bg-negative/10",
                       !isCurrentMonth && "bg-raised text-fg-3",
-                      isSelected && "ring-2 ring-inset ring-brand",
+                      isSelected && "ring-2 ring-inset ring-accent",
                     )}
                   >
                     <span className="text-sm font-medium">{date.getDate()}</span>
                     <div className="mt-2 space-y-1">
                       {dayEvents.slice(0, 3).map((event) => (
-                        <span key={event.id} className="block truncate rounded-lg bg-raised px-2 py-1 text-[11px] font-medium text-fg-2">
+                        <span key={event.id} className="block truncate rounded-xl bg-raised px-2 py-1 text-[11px] font-medium text-fg-2">
                           {event.title} - {customerById.get(event.customerId)?.HospitalName ?? "Customer"}
                         </span>
                       ))}
@@ -437,9 +437,9 @@ export function PlannerCalendar({
                   Add
                 </Button>
               </div>
-              <div className="overflow-hidden rounded-lg border border-line">
+              <div className="overflow-hidden rounded-xl border border-line">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="bg-raised text-xs uppercase text-fg-3">
+                  <thead className="bg-raised text-xs text-fg-3">
                     <tr>
                       <th className="px-3 py-2">Name of Customer</th>
                       <th className="px-3 py-2">Visit Frequency</th>
@@ -514,7 +514,7 @@ export function PlannerCalendar({
           </CardHeader>
           <CardContent className="space-y-3">
             {selectedEvents.map((event) => (
-              <div key={event.id} className="rounded-lg border border-line p-3">
+              <div key={event.id} className="rounded-xl border border-line p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <Badge variant={eventVariant(event.type, event.status)}>{event.type}</Badge>

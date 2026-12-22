@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { GoogleMapView } from "@/components/google-map-view";
 import { LiveLocationTracker } from "@/components/live-location-tracker";
 import { MapAutoRefresh } from "@/components/map-auto-refresh";
+import { PageHeader } from "@/components/page";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { isEngineerResigned } from "@/lib/engineers";
@@ -71,10 +72,7 @@ export default async function MapsPage() {
   return (
     <div className="space-y-5">
       <MapAutoRefresh />
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">Live Map</h1>
-        <p className="text-sm text-fg-3">The field force on the field as they should be.</p>
-      </div>
+      <PageHeader title="Live Map" description="The field force on the field as they should be." />
       {session?.user.engineerId ? (
         <Card>
           <CardContent className="p-5">
@@ -93,7 +91,7 @@ export default async function MapsPage() {
               </div>
               <div className="max-h-[560px] overflow-auto">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="sticky top-0 bg-surface text-xs uppercase text-fg-3">
+                  <thead className="sticky top-0 bg-surface text-xs text-fg-3">
                     <tr>
                       <th className="px-3 py-2 font-medium">Engineer Name</th>
                       <th className="px-3 py-2 font-medium">Remarks</th>

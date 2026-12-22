@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AlertTriangle, CalendarClock, CheckCircle2, FilePlus2 } from "lucide-react";
+import { FilePlus2 } from "lucide-react";
 import { auth } from "@/auth";
-import { Badge } from "@/components/ui/badge";
+import { PageHeader, StatusDot } from "@/components/page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { compareDateValues } from "@/lib/coverage";
@@ -81,24 +81,22 @@ export default async function ContractsPage() {
   const active = rows.filter((row) => compareDateValues(row.expiryLabel, today) >= 0 && !expiringSoon.includes(row));
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Contracts</h1>
-          <p className="text-sm text-fg-3">Track machines whose warranty or contract has expired, or will expire in the next 30 days.</p>
-        </div>
-        <Button asChild>
-          <Link href="/contracts/new">
-            <FilePlus2 className="size-4" />
-            Create Renewal
-          </Link>
-        </Button>
-      </div>
+    <div className="flex flex-col gap-5">
+      <PageHeader title="Contracts" description="Track machines whose warranty or contract has expired, or will expire in the next 30 days." actions={
+<>
+<Button asChild>
+<Link href="/contracts/new">
+<FilePlus2 className="size-4" />
+Create Renewal
+</Link>
+</Button>
+</>
+} />
 
-      <div className="grid gap-3 md:grid-cols-3">
-        <Metric title="Expired" value={expired.length} tone="rose" icon={AlertTriangle} />
-        <Metric title="Expiring 30 days" value={expiringSoon.length} tone="amber" icon={CalendarClock} />
-        <Metric title="Active coverage" value={active.length} tone="green" icon={CheckCircle2} />
+      <div className="grid grid-cols-3 gap-3">
+        <Metric title="Expired" value={expired.length} tone="rose" />
+        <Metric title="Expiring 30 days" value={expiringSoon.length} tone="amber" />
+        <Metric title="Active coverage" value={active.length} tone="green" />
       </div>
 
       <ContractList title="Machines Expiring This Month" rows={expiringSoon} empty="No machines expire in the next 30 days." tone="amber" />
@@ -124,56 +122,37 @@ function ContractList({
       <CardHeader>
         <CardTitle>{title}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="flex flex-col divide-y divide-line">
         {rows.map((row) => (
-          <div key={row.machine.MachineID} className="grid gap-3 rounded-lg border border-line p-3 md:grid-cols-[1fr_180px_160px] md:items-center">
-            <div>
-              <p className="font-medium text-fg">{row.customerName}</p>
-              <p className="text-sm text-fg-2">
+          <div key={row.machine.MachineID} className="grid gap-1 py-2.5 first:pt-0 last:pb-0 md:grid-cols-[1fr_180px_160px] md:items-center md:gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-sm text-fg">{row.customerName}</p>
+              <p className="truncate text-xs text-fg-3">
                 {[row.machine.Model, row.machine.SerialNumber, row.machine.Department].filter(Boolean).join(" - ")}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium uppercase text-fg-3">Expired / Expires</p>
-              <p className="text-sm font-medium text-fg">{formatDate(row.expiryLabel)}</p>
+              <p className="text-xs text-fg-3">Expired / Expires</p>
+              <p className="text-sm tabular text-fg-2">{formatDate(row.expiryLabel)}</p>
             </div>
             <div className="flex justify-start md:justify-end">
-              <Badge variant={tone}>{row.contractType}</Badge>
+              <StatusDot tone={tone === "rose" ? "red" : tone}>{row.contractType}</StatusDot>
             </div>
           </div>
         ))}
-        {!rows.length ? <p className="rounded-lg bg-raised p-4 text-sm text-fg-3">{empty}</p> : null}
+        {!rows.length ? <p className="text-sm text-fg-3">{empty}</p> : null}
       </CardContent>
     </Card>
   );
 }
 
-function Metric({
-  title,
-  value,
-  icon: Icon,
-  tone,
-}: {
-  title: string;
-  value: number;
-  icon: typeof AlertTriangle;
-  tone: "amber" | "green" | "rose";
-}) {
-  const classes = {
-    amber: "bg-warning/10 text-warning",
-    green: "bg-positive/10 text-positive",
-    rose: "bg-negative/10 text-negative",
-  };
-
+function Metric({ title, value, tone }: { title: string; value: number; tone: "amber" | "green" | "rose" }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-fg-3">{title}</p>
-        <span className={`grid size-9 place-items-center rounded-lg ${classes[tone]}`}>
-          <Icon className="size-5" />
-        </span>
-      </div>
-      <p className="mt-2 text-2xl font-medium text-fg">{value}</p>
+    <div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+      <StatusDot tone={tone === "rose" ? "red" : tone} className="text-sm font-normal text-fg-3">
+        {title}
+      </StatusDot>
+      <p className="mt-2 text-[28px] font-medium leading-none tabular text-fg">{value}</p>
     </div>
   );
 }

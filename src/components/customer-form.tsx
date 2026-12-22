@@ -45,24 +45,24 @@ export function CustomerForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-lg border border-line bg-surface p-5 lg:grid-cols-2">
-      <label className="space-y-2 lg:col-span-2">
+    <form onSubmit={onSubmit} className="grid gap-4 rounded-xl border border-line bg-surface p-5 lg:grid-cols-2">
+      <label className="flex flex-col gap-1.5 lg:col-span-2">
         <span className="text-sm font-medium text-fg-2">Customer / institution name</span>
         <Input name="NameOfCustomer" required />
       </label>
-      <label className="space-y-2 lg:col-span-2">
+      <label className="flex flex-col gap-1.5 lg:col-span-2">
         <span className="text-sm font-medium text-fg-2">Address</span>
         <Input name="Address" />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">District</span>
         <Input name="District" />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Province</span>
         <Input name="Province" />
       </label>
-      <label className="space-y-2 lg:col-span-2">
+      <label className="flex flex-col gap-1.5 lg:col-span-2">
         <span className="text-sm font-medium text-fg-2">Customer type</span>
         <SelectNative name="CustomerType" defaultValue="Hospital">
           <option>Hospital</option>
@@ -74,7 +74,7 @@ export function CustomerForm() {
           <option>Other</option>
         </SelectNative>
       </label>
-      <div className="flex justify-end lg:col-span-2">
+      <div className="flex justify-end border-t border-line pt-4 lg:col-span-2">
         <Button disabled={isSubmitting}>
           <Save className="size-4" />
           {isSubmitting ? "Saving..." : "Save customer"}

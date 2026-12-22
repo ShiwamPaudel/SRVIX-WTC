@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { PlannerCalendar } from "@/components/planner-calendar";
 import { isAdmin } from "@/lib/permissions";
 import { activateDuePlannerTickets } from "@/lib/planner-tickets";
@@ -26,12 +27,7 @@ export default async function PlannerPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Planner</h1>
-          <p className="text-sm text-fg-3">Weekly plans, monthly PMS, tickets, and regular customer visits.</p>
-        </div>
-      </div>
+      <PageHeader title="Planner" description="Weekly plans, monthly PMS, tickets, and regular customer visits." />
       <PlannerCalendar
         customers={customers}
         engineers={engineers}

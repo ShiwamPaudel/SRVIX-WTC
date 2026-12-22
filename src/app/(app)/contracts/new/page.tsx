@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { BackButton } from "@/components/back-button";
 import { ContractRenewalForm } from "@/components/contract-renewal-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,13 +15,7 @@ export default async function NewContractRenewalPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Create Contract Renewal</h1>
-          <p className="text-sm text-fg-3">Select the institution, choose a machine, and generate the renewed coverage with PMS dates.</p>
-        </div>
-        <BackButton fallback="/contracts" />
-      </div>
+      <PageHeader title="Create Contract Renewal" description="Select the institution, choose a machine, and generate the renewed coverage with PMS dates." actions={<BackButton fallback="/contracts" />} />
 
       <Card>
         <CardHeader>

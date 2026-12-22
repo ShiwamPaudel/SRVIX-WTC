@@ -37,13 +37,13 @@ export function LeaveRequestForm() {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-lg border border-line bg-surface p-4">
+    <form onSubmit={submit} className="rounded-xl border border-line bg-surface p-4">
       <div className="grid gap-3 md:grid-cols-[180px_1fr_auto] md:items-end">
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Leave date</span>
           <Input type="date" value={leaveDate} onChange={(event) => setLeaveDate(event.target.value)} required />
         </label>
-        <label className="space-y-2">
+        <label className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-fg-2">Reason</span>
           <Textarea
             className="min-h-10 py-2 md:min-h-10"

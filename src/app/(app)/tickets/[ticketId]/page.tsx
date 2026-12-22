@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { CalendarCheck, Cpu, Edit, History, Wrench } from "lucide-react";
+import { Edit } from "lucide-react";
 import { auth } from "@/auth";
 import { ActivityTimeline } from "@/components/activity-timeline";
 import { BackButton } from "@/components/back-button";
+import { Detail } from "@/components/page";
 import { TicketAcceptButton } from "@/components/ticket-accept-button";
 import { TicketDeleteButton } from "@/components/ticket-delete-button";
 import { TicketReportUpload } from "@/components/ticket-report-upload";
@@ -63,17 +63,17 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
   const canEditTicket = session?.user.role !== "Engineer";
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="text-sm font-medium text-brand">{formatDate(ticket.TicketDate)}</p>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">{ticket.TicketTitle}</h1>
-          <div className="mt-2 flex flex-wrap gap-2">
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-sm tabular text-fg-3">{formatDate(ticket.TicketDate)}</p>
+          <h1 className="mt-1 text-2xl font-medium text-fg">{ticket.TicketTitle}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-4">
             <StatusBadge status={ticket.TicketStatus} />
             <ContractBadge contract={ticket.ContractType} />
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <BackButton />
           {canAcceptTicket ? <TicketAcceptButton ticketId={ticket.TicketID} /> : null}
           {canEditTicket ? (
@@ -84,29 +84,31 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
           {session?.user.role === "Admin" ? <TicketDeleteButton ticketId={ticket.TicketID} /> : null}
         </div>
       </div>
-      <div className="grid gap-4 xl:grid-cols-[1fr_390px]">
-        <div className="space-y-4">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="flex min-w-0 flex-col gap-4">
           <Card>
             <CardHeader><CardTitle>Service Detail</CardTitle></CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-2">
-              <Info label="Customer" value={ticket.customer?.HospitalName ?? "Customer not linked"} />
-              <Info label="Machine" value={`${ticket.machine?.DeviceName ?? "Machine not linked"} ${ticket.machine?.Model ?? ""}`.trim()} />
-              <Info label="Assigned engineer" value={ticket.engineer?.EngineerName ?? "Engineer not assigned"} />
-              <Info label="Acceptance" value={ticket.TicketAcceptedAt ? `Accepted ${formatDateTime(ticket.TicketAcceptedAt)}` : "Waiting for engineer acceptance"} />
-              <Info label="Visit date" value={formatDate(ticket.VisitDate)} />
-              <Info label="Last updated" value={formatDateTime(ticket.LastUpdated)} />
-              <Info label="Service type" value={ticket.ServiceType} />
-              {ticket.PMSID ? <Info label="PMS number" value={ticket.PMSNumber ? `PMS No. ${ticket.PMSNumber}` : ticket.PMSID} /> : null}
-              <div className="md:col-span-2">
-                <p className="text-sm font-medium text-fg-3">Problem</p>
+            <CardContent className="flex flex-col gap-5">
+              <dl className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+                <Detail label="Customer">{ticket.customer?.HospitalName ?? "Customer not linked"}</Detail>
+                <Detail label="Machine">{`${ticket.machine?.DeviceName ?? "Machine not linked"} ${ticket.machine?.Model ?? ""}`.trim()}</Detail>
+                <Detail label="Assigned engineer">{ticket.engineer?.EngineerName ?? "Engineer not assigned"}</Detail>
+                <Detail label="Acceptance">{ticket.TicketAcceptedAt ? `Accepted ${formatDateTime(ticket.TicketAcceptedAt)}` : "Waiting for engineer acceptance"}</Detail>
+                <Detail label="Visit date">{formatDate(ticket.VisitDate)}</Detail>
+                <Detail label="Last updated">{formatDateTime(ticket.LastUpdated)}</Detail>
+                <Detail label="Service type">{ticket.ServiceType}</Detail>
+                {ticket.PMSID ? <Detail label="PMS number">{ticket.PMSNumber ? `PMS No. ${ticket.PMSNumber}` : ticket.PMSID}</Detail> : null}
+              </dl>
+              <div>
+                <p className="text-xs text-fg-3">Problem</p>
                 <p className="mt-1 text-sm leading-6 text-fg">{ticket.ProblemDescription}</p>
               </div>
-              <div className="md:col-span-2">
-                <p className="text-sm font-medium text-fg-3">Engineer remarks</p>
+              <div>
+                <p className="text-xs text-fg-3">Engineer remarks</p>
                 <p className="mt-1 text-sm leading-6 text-fg">{ticket.EngineerRemarks || "No engineer remarks yet."}</p>
               </div>
-              <div className="md:col-span-2">
-                <p className="text-sm font-medium text-fg-3">Resolution</p>
+              <div>
+                <p className="text-xs text-fg-3">Resolution</p>
                 <p className="mt-1 text-sm leading-6 text-fg">{ticket.Resolution || "Resolution pending."}</p>
               </div>
             </CardContent>
@@ -129,7 +131,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
             isClosed={ticket.TicketStatus === "Closed"}
           />
         </div>
-        <div className="space-y-4">
+        <aside className="flex flex-col gap-4">
           <MachineDetails
             machineName={`${ticket.machine?.DeviceName ?? "Machine not linked"} ${ticket.machine?.Model ?? ""}`.trim()}
             serialNumber={ticket.machine?.SerialNumber}
@@ -142,7 +144,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ t
             recentTickets={machineTickets.slice(0, 3)}
             recentPreviousRecords={machinePreviousRecords.slice(0, 3)}
           />
-        </div>
+        </aside>
       </div>
     </div>
   );
@@ -172,88 +174,74 @@ function MachineDetails({
   recentPreviousRecords: PreviousRecord[];
 }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Machine Details</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="rounded-lg bg-raised p-3">
-          <div className="flex items-start gap-3">
-            <Cpu className="mt-0.5 size-5 text-brand" />
-            <div>
-              <p className="font-medium text-fg">{machineName || "Machine not linked"}</p>
-              <p className="text-sm text-fg-3">Serial {serialNumber || "not set"}</p>
-            </div>
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle>Machine Details</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div>
+            <p className="text-sm font-medium text-fg">{machineName || "Machine not linked"}</p>
+            <p className="mt-0.5 text-xs text-fg-3">Serial {serialNumber || "not set"}</p>
           </div>
-        </div>
-        <div className="grid gap-3 text-sm">
-          <Insight icon={<Wrench className="size-4" />} label="Contract" value={contractType || "Not set"} />
-          <Insight icon={<CalendarCheck className="size-4" />} label="Warranty expiry" value={formatDate(warrantyExpiry)} />
-          <Insight icon={<History className="size-4" />} label="Previous PMS" value={formatDate(lastPms)} />
-          <Insight
-            icon={<CalendarCheck className="size-4" />}
-            label="Next PMS"
-            value={`${formatDate(nextPms)}${upcomingPmsStatus ? ` - ${upcomingPmsStatus}` : ""}`}
-          />
-        </div>
-        <div className="rounded-lg border border-line p-3">
-          <p className="text-sm font-medium text-fg">{openTicketCount} open tickets on this machine</p>
-          <div className="mt-3 space-y-2">
-            {recentTickets.map((item) => (
-              <Link
-                key={item.TicketID}
-                href={`/tickets/${item.TicketID}`}
-                className="block rounded-lg bg-raised px-3 py-2 text-sm transition hover:bg-raised"
-              >
-                <span className="font-medium text-fg">{item.TicketTitle}</span>
-                <span className="mt-0.5 block text-xs text-fg-3">
-                  {item.TicketStatus} - {formatDate(item.TicketDate || item.Date)}
-                </span>
-              </Link>
-            ))}
-            {!recentTickets.length ? <p className="text-sm text-fg-3">No previous ticket history for this machine.</p> : null}
-          </div>
-        </div>
-        <div className="rounded-lg border border-line p-3">
-          <p className="text-sm font-medium text-fg">Imported previous records</p>
-          <div className="mt-3 space-y-2">
-            {recentPreviousRecords.map((item) => (
-              <div key={`${item.ticket_id}-${item.date}-${item.title}`} className="rounded-lg bg-raised px-3 py-2 text-sm">
-                <span className="font-medium text-fg">
-                  {formatDate(item.date)} - {item.title || item.tasks_classification || "Previous visit"}
-                </span>
-                <span className="mt-0.5 block text-xs text-fg-3">
-                  {[item.ticket_id, item.assigned_to, item.assisted_by && item.assisted_by !== "N/A" ? `Assisted by ${item.assisted_by}` : ""]
-                    .filter(Boolean)
-                    .join(" - ")}
-                </span>
-              </div>
-            ))}
-            {!recentPreviousRecords.length ? <p className="text-sm text-fg-3">No imported previous records for this machine.</p> : null}
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function Insight({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
-      <span className="flex items-center gap-2 text-fg-3">
-        {icon}
-        {label}
-      </span>
-      <span className="text-right font-medium text-fg">{value}</span>
-    </div>
-  );
-}
-
-function Info({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-sm font-medium text-fg-3">{label}</p>
-      <p className="mt-1 text-sm text-fg">{value}</p>
-    </div>
+          <dl className="grid grid-cols-2 gap-4">
+            <Detail label="Contract">{contractType || "Not set"}</Detail>
+            <Detail label="Warranty expiry">{formatDate(warrantyExpiry)}</Detail>
+            <Detail label="Previous PMS">{formatDate(lastPms)}</Detail>
+            <Detail label="Next PMS">{`${formatDate(nextPms)}${upcomingPmsStatus ? ` - ${upcomingPmsStatus}` : ""}`}</Detail>
+          </dl>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>{openTicketCount} open tickets on this machine</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {recentTickets.length ? (
+            <ul className="flex flex-col divide-y divide-line">
+              {recentTickets.map((item) => (
+                <li key={item.TicketID}>
+                  <Link href={`/tickets/${item.TicketID}`} className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm text-fg">{item.TicketTitle}</span>
+                      <span className="block text-xs text-fg-3">
+                        {item.TicketStatus} - {formatDate(item.TicketDate || item.Date)}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-fg-3">No previous ticket history for this machine.</p>
+          )}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Imported previous records</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {recentPreviousRecords.length ? (
+            <ul className="flex flex-col divide-y divide-line">
+              {recentPreviousRecords.map((item) => (
+                <li key={`${item.ticket_id}-${item.date}-${item.title}`} className="py-2.5 first:pt-0">
+                  <span className="block text-sm text-fg">
+                    {formatDate(item.date)} - {item.title || item.tasks_classification || "Previous visit"}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-fg-3">
+                    {[item.ticket_id, item.assigned_to, item.assisted_by && item.assisted_by !== "N/A" ? `Assisted by ${item.assisted_by}` : ""]
+                      .filter(Boolean)
+                      .join(" - ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-fg-3">No imported previous records for this machine.</p>
+          )}
+        </CardContent>
+      </Card>
+    </>
   );
 }

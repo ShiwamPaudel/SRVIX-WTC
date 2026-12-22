@@ -1,7 +1,5 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { EngineerStatusButton } from "@/components/engineer-status-button";
+import { StatusDot } from "@/components/page";
 import { isEngineerActive, isEngineerResigned } from "@/lib/engineers";
 import { minutesAgo } from "@/lib/utils";
 import type { Engineer } from "@/types/service";
@@ -11,30 +9,20 @@ export function EngineerCard({ engineer, canManage = false }: { engineer: Engine
   const resigned = isEngineerResigned(engineer);
 
   return (
-    <Card className={resigned ? "border-line bg-raised/80" : undefined}>
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className={`font-medium ${resigned ? "text-fg-2" : "text-fg"}`}>{engineer.EngineerName}</h3>
-            <p className="text-sm text-fg-3">{[engineer.Department, engineer.Role].filter(Boolean).join(" - ")}</p>
-          </div>
-          <Badge variant={active ? "green" : "slate"}>{engineer.ActiveStatus}</Badge>
+    <div className={`flex flex-col gap-4 rounded-xl border border-line p-4 ${resigned ? "bg-raised/50" : "bg-surface"}`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className={`truncate text-sm font-medium ${resigned ? "text-fg-2" : "text-fg"}`}>{engineer.EngineerName}</h3>
+          <p className="truncate text-xs text-fg-3">{[engineer.Department, engineer.Role].filter(Boolean).join(" - ")}</p>
         </div>
-        <div className="mt-4 space-y-2 text-sm text-fg-2">
-          <p className="flex items-center gap-2"><Phone className="size-4 text-fg-3" />{engineer.Phone}</p>
-          <p className="flex items-center gap-2"><Mail className="size-4 text-fg-3" />{engineer.Email}</p>
-          {resigned ? (
-            <p className="flex items-center gap-2 text-fg-3"><MapPin className="size-4 text-fg-3" />Login disabled - history kept</p>
-          ) : (
-            <p className="flex items-center gap-2"><MapPin className="size-4 text-fg-3" />{minutesAgo(engineer.LastLocationUpdate)}</p>
-          )}
-        </div>
-        {canManage ? (
-          <div className="mt-4">
-            <EngineerStatusButton engineerId={engineer.EngineerID} engineerName={engineer.EngineerName} resigned={resigned} />
-          </div>
-        ) : null}
-      </CardContent>
-    </Card>
+        <StatusDot tone={active ? "green" : "grey"}>{engineer.ActiveStatus}</StatusDot>
+      </div>
+      <div className="grid gap-1 text-sm">
+        <span className="tabular text-fg-2">{engineer.Phone}</span>
+        <span className="truncate text-fg-2">{engineer.Email}</span>
+        <span className="text-xs text-fg-3">{resigned ? "Login disabled - history kept" : minutesAgo(engineer.LastLocationUpdate)}</span>
+      </div>
+      {canManage ? <EngineerStatusButton engineerId={engineer.EngineerID} engineerName={engineer.EngineerName} resigned={resigned} /> : null}
+    </div>
   );
 }

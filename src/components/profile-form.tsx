@@ -35,23 +35,23 @@ export function ProfileForm({ name, email, role }: { name?: string | null; email
 
   return (
     <form action={submit} className="grid gap-4">
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Name</span>
         <Input name="name" defaultValue={name ?? ""} required />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Email</span>
         <Input value={email ?? ""} readOnly />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">Role</span>
         <Input value={role ?? ""} readOnly />
       </label>
-      <label className="space-y-2">
+      <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-fg-2">New password</span>
         <Input name="password" type="password" placeholder="Leave blank to keep current password" />
       </label>
-      <div className="flex justify-end">
+      <div className="flex justify-end border-t border-line pt-4">
         <Button disabled={isSaving}>
           <Save className="size-4" />
           {isSaving ? "Saving..." : "Save Profile"}

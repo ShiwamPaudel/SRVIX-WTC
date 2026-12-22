@@ -46,7 +46,7 @@ export function ServiceCenterTaskForm({
       <input type="hidden" name="installationId" value={installationId} />
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2 font-medium text-fg">
-          <Wrench className="size-4 text-brand" />
+          <Wrench className="size-4 text-fg-3" />
           New service center task
         </span>
         <Button type="button" variant="ghost" size="icon" aria-label="Cancel task" onClick={() => setOpen(false)}>

@@ -4,9 +4,9 @@ import { auth } from "@/auth";
 import { DashboardCards } from "@/components/dashboard-cards";
 import { DashboardInsights } from "@/components/dashboard-insights";
 import { KPICharts } from "@/components/kpi-charts";
-import { TicketCard } from "@/components/ticket-card";
+import { EmptyState, PageHeader } from "@/components/page";
+import { TicketList } from "@/components/ticket-card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getDashboardMetrics, joinTicketsWithRelations } from "@/lib/data";
 import { isAdmin } from "@/lib/permissions";
 
@@ -20,27 +20,27 @@ export default async function DashboardPage() {
   const recentTickets = tickets.slice(0, 3);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm font-medium text-brand"></p>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Dashboard</h1>
-        </div>
-        {userIsAdmin ? (
-          <Button asChild>
-            <Link href="/tickets/new">
-              <Plus className="size-4" />
-              New ticket
-            </Link>
-          </Button>
-        ) : null}
-      </div>
+    <div className="flex flex-col gap-6">
+      <PageHeader
+        title="Dashboard"
+        actions={
+          userIsAdmin ? (
+            <Button asChild>
+              <Link href="/tickets/new">
+                <Plus className="size-4" />
+                New ticket
+              </Link>
+            </Button>
+          ) : null
+        }
+      />
       <DashboardCards
         open={metrics.open}
         closed={metrics.closed}
         pendingPms={metrics.pendingPms}
         activeEngineers={metrics.activeEngineers}
       />
+      {userIsAdmin ? <KPICharts tickets={metrics.tickets} engineers={metrics.engineers} /> : null}
       {userIsAdmin ? (
         <DashboardInsights
           tickets={metrics.tickets}
@@ -49,17 +49,10 @@ export default async function DashboardPage() {
           contracts={metrics.contracts}
         />
       ) : null}
-      <div className="space-y-4">
-        {userIsAdmin ? <KPICharts tickets={metrics.tickets} engineers={metrics.engineers} /> : null}
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Tickets</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {recentTickets.map((ticket) => <TicketCard key={ticket.TicketID} ticket={ticket} />)}
-          </CardContent>
-        </Card>
-      </div>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-[15px] font-medium text-fg">Recent Tickets</h2>
+        {recentTickets.length ? <TicketList tickets={recentTickets} /> : <EmptyState title="No tickets yet" />}
+      </section>
     </div>
   );
 }

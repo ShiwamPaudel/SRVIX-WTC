@@ -96,7 +96,7 @@ export function NotificationPanel() {
       >
         <Bell className="size-5" />
         {unreadCount ? (
-          <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-negative ring-2 ring-white">
+          <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-negative ring-2 ring-surface">
             <span className="sr-only">{unreadCount} unread notifications</span>
           </span>
         ) : null}
@@ -111,12 +111,12 @@ export function NotificationPanel() {
         ? createPortal(
         <div className="fixed inset-0 z-[2147483000] overflow-hidden">
           <button
-            className="absolute inset-0 cursor-default bg-fg/40 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-slate-950/40 backdrop-blur-sm"
             type="button"
             aria-label="Close notifications"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[27rem] flex-col border-l border-line bg-surface shadow-2xl sm:right-4 sm:top-4 sm:h-[calc(100dvh-2rem)] sm:rounded-lg sm:border">
+          <aside className="absolute right-0 top-0 flex h-dvh w-full max-w-[27rem] flex-col border-l border-line bg-surface shadow-2xl sm:right-4 sm:top-4 sm:h-[calc(100dvh-2rem)] sm:rounded-xl sm:border">
             <div className="flex min-h-[72px] items-center justify-between gap-3 border-b border-line px-5">
               <div>
                 <div className="flex items-center gap-2">
@@ -147,13 +147,13 @@ export function NotificationPanel() {
                 const unread = !notification.ReadAt && notification.Status !== "Read";
                 const content = (
                   <div
-                    className={`relative rounded-lg border bg-surface p-4 text-left transition ${
-                      unread ? "border-brand ring-1 ring-line" : "border-line hover:border-line-strong hover:bg-surface"
+                    className={`relative rounded-md border bg-surface p-4 text-left shadow-sm transition ${
+                      unread ? "border-accent/40 bg-accent-soft" : "border-line hover:border-line-strong hover:bg-raised"
                     }`}
                   >
                     {unread ? <span className="absolute left-0 top-4 h-8 w-1 rounded-r-full bg-brand" /> : null}
                     <div className="flex items-start gap-3 pl-2">
-                      <span className={`mt-1 size-2 shrink-0 rounded-full ${unread ? "bg-brand" : "bg-line-strong"}`} />
+                      <span className={`mt-1 size-2 shrink-0 rounded-full ${unread ? "bg-signal" : "bg-line-strong"}`} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
                           <p className="line-clamp-2 text-sm font-medium leading-5 text-fg">{notification.Subject}</p>

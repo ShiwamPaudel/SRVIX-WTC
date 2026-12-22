@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { TicketForm } from "@/components/ticket-form";
 import { isAdmin } from "@/lib/permissions";
 import { dataService } from "@/lib/turso/service";
@@ -21,10 +22,7 @@ export default async function NewTicketPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-medium tracking-tight text-fg">Create Ticket</h1>
-        <p className="text-sm text-fg-3">Customer-linked machine filtering, contract autofill, GPS coordinates, and attachments.</p>
-      </div>
+      <PageHeader title="Create Ticket" description="Customer-linked machine filtering, contract autofill, GPS coordinates, and attachments." />
       <TicketForm customers={customers} machines={machines} engineers={engineers} initialMachineId={params.machineId} />
     </div>
   );

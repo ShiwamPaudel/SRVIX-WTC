@@ -1,23 +1,9 @@
 "use client";
 
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { compareDateValues, isContractActive } from "@/lib/coverage";
 import type { ContractRecord, Engineer, PMSSchedule, Ticket } from "@/types/service";
 
-const colors = ["var(--chart-1)", "var(--chart-2)", "var(--warning)", "var(--negative)", "var(--fg-3)", "var(--accent)"];
 const dayMs = 24 * 60 * 60 * 1000;
 
 function parseDate(value?: string) {
@@ -98,96 +84,95 @@ export function DashboardInsights({
   }).length;
 
   return (
-    <div className="grid gap-4 xl:grid-cols-4">
-      <Card className="xl:col-span-2">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <Card>
         <CardHeader>
           <CardTitle>Ticket Status</CardTitle>
         </CardHeader>
-        <CardContent className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={statusData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
-              <XAxis dataKey="name" tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-              <Tooltip />
-              <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-                {statusData.map((_, index) => <Cell key={index} fill={colors[index]} />)}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+        <CardContent>
+          <BarList items={statusData} empty="No tickets yet" />
         </CardContent>
       </Card>
-      <Card className="xl:col-span-2">
+      <Card>
         <CardHeader>
           <CardTitle>Service Mix</CardTitle>
         </CardHeader>
-        <CardContent className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie data={serviceData} dataKey="value" nameKey="name" innerRadius={58} outerRadius={92} paddingAngle={3}>
-                {serviceData.map((_, index) => <Cell key={index} fill={colors[index % colors.length]} />)}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
+        <CardContent>
+          <BarList items={serviceData} empty="No tickets yet" />
         </CardContent>
       </Card>
-      <Card className="xl:col-span-2">
+      <Card>
         <CardHeader>
           <CardTitle>PMS Readiness</CardTitle>
         </CardHeader>
-        <CardContent className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={pmsData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
-              <XAxis dataKey="name" tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-              <Tooltip />
-              <Bar dataKey="value" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+        <CardContent>
+          <BarList items={pmsData} empty="No PMS scheduled" />
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
           <CardTitle>Open Ticket Aging</CardTitle>
         </CardHeader>
-        <CardContent className="h-72">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={agingData}>
-              <XAxis dataKey="name" tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-              <Tooltip />
-              <Bar dataKey="value" fill="var(--warning)" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+        <CardContent>
+          <BarList items={agingData} empty="No open tickets" />
         </CardContent>
       </Card>
-      <Card>
+      <Card className="md:col-span-2 xl:col-span-2">
         <CardHeader>
           <CardTitle>Field Signal</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between rounded-lg bg-raised px-3 py-2">
-            <span className="text-sm font-medium text-fg-2">Live in 2 hrs</span>
-            <Badge variant="green">{liveEngineers}</Badge>
-          </div>
-          <div className="flex items-center justify-between rounded-lg bg-raised px-3 py-2">
-            <span className="text-sm font-medium text-fg-2">No recent signal</span>
-            <Badge variant="amber">{Math.max(engineers.length - liveEngineers, 0)}</Badge>
-          </div>
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-fg-2">Contracts ending soon</p>
-            {contractWatch.map((contract) => (
-              <div key={contract.ContractID} className="rounded-lg border border-line p-2">
-                <p className="truncate text-sm font-medium text-fg">{contract.NameOfCustomer}</p>
-                <p className="text-xs text-fg-3">{contract.ContractType} ends {contract.ContractEnd}</p>
-              </div>
-            ))}
-            {!contractWatch.length ? <p className="text-sm text-fg-3">No active contract alerts.</p> : null}
+        <CardContent className="grid gap-5 sm:grid-cols-[200px_1fr]">
+          <dl className="flex flex-col gap-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-sm text-fg-2">Live in 2 hrs</dt>
+              <dd className="text-sm tabular text-positive">{liveEngineers}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-sm text-fg-2">No recent signal</dt>
+              <dd className="text-sm tabular text-warning">{Math.max(engineers.length - liveEngineers, 0)}</dd>
+            </div>
+          </dl>
+          <div>
+            <p className="text-sm text-fg-2">Contracts ending soon</p>
+            {contractWatch.length ? (
+              <ul className="mt-2 flex flex-col divide-y divide-line">
+                {contractWatch.map((contract) => (
+                  <li key={contract.ContractID} className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
+                    <span className="min-w-0 truncate text-sm text-fg">{contract.NameOfCustomer}</span>
+                    <span className="shrink-0 text-xs tabular text-fg-3">
+                      {contract.ContractType} ends {contract.ContractEnd}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-fg-3">No active contract alerts.</p>
+            )}
           </div>
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+/** Simple horizontal bars for small breakdowns. Bar length is relative to the largest value. */
+export function BarList({ items, empty }: { items: { name: string; value: number }[]; empty: string }) {
+  const max = Math.max(...items.map((item) => item.value), 1);
+  if (!items.some((item) => item.value > 0)) return <p className="text-sm text-fg-3">{empty}</p>;
+
+  return (
+    <ul className="flex flex-col gap-3">
+      {items.map((item) => (
+        <li key={item.name}>
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="truncate text-fg-2">{item.name}</span>
+            <span className="tabular text-fg">{item.value}</span>
+          </div>
+          <div className="mt-1.5 h-1 rounded-full bg-raised">
+            <div className="h-1 rounded-full bg-brand/70" style={{ width: `${(item.value / max) * 100}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }

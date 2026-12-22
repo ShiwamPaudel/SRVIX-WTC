@@ -142,14 +142,14 @@ export function TicketForm({
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 xl:grid-cols-[1fr_360px]">
-      <div className="space-y-4 rounded-lg border border-line bg-surface p-5">
+      <div className="space-y-4 rounded-xl border border-line bg-surface p-5">
         <Input type="hidden" {...form.register("TicketID")} />
         <div className="grid gap-4 md:grid-cols-2">
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Visit date</span>
             <Input type="date" {...form.register("VisitDate")} />
           </label>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Customer</span>
             <SelectNative {...form.register("CustomerID")}>
               <option value="">Select customer</option>
@@ -158,7 +158,7 @@ export function TicketForm({
               ))}
             </SelectNative>
           </label>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Machine</span>
             <SelectNative value={machineId} onChange={(event) => onMachineChange(event.target.value)}>
               <option value="">Select machine</option>
@@ -169,29 +169,29 @@ export function TicketForm({
               ))}
             </SelectNative>
           </label>
-          <label className="space-y-2 md:col-span-2">
+          <label className="flex flex-col gap-1.5 md:col-span-2">
             <span className="text-sm font-medium text-fg-2">Ticket title</span>
             <Input {...form.register("TicketTitle")} placeholder="Short issue summary" />
           </label>
-          <label className="space-y-2 md:col-span-2">
+          <label className="flex flex-col gap-1.5 md:col-span-2">
             <span className="text-sm font-medium text-fg-2">Problem description</span>
             <Textarea {...form.register("ProblemDescription")} placeholder="Detailed complaint, alarm, error code, and observed impact" />
           </label>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Service type</span>
             <SelectNative {...form.register("ServiceType")}>
               {serviceTypes.map((type) => <option key={type}>{type}</option>)}
             </SelectNative>
           </label>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Contract</span>
             <Input value={selectedMachine?.ContractType ?? form.watch("ContractType")} readOnly />
             <Input type="hidden" {...form.register("ContractType")} />
           </label>
-          <div className="space-y-2">
+          <div className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Status</span>
             <Input type="hidden" {...form.register("TicketStatus")} />
-            <div className="grid grid-cols-2 gap-2 rounded-lg border border-line bg-raised p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-raised p-1">
               {ticketStatuses.map((status) => {
                 const active = ticketStatus === status;
                 const Icon = status === "Closed" ? CheckCircle2 : Clock3;
@@ -200,24 +200,19 @@ export function TicketForm({
                     key={status}
                     type="button"
                     onClick={() => form.setValue("TicketStatus", status, { shouldDirty: true, shouldValidate: true })}
-                    className={
-                      status === "Closed"
-                        ? `inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-medium transition ${
-                            active ? "bg-positive text-white" : "text-positive hover:bg-positive/10"
-                          }`
-                        : `inline-flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-medium transition ${
-                            active ? "bg-warning text-fg" : "text-warning hover:bg-warning/10"
-                          }`
-                    }
+                    aria-pressed={active}
+                    className={`inline-flex h-8 items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors ${
+                      active ? "bg-surface text-fg shadow-card ring-1 ring-line" : "text-fg-3 hover:text-fg"
+                    }`}
                   >
-                    <Icon className="size-4" />
+                    <Icon className={`size-4 ${status === "Closed" ? "text-positive" : "text-warning"}`} />
                     {status}
                   </button>
                 );
               })}
             </div>
           </div>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Assigned engineer</span>
             {canAssign ? (
               <SelectNative {...form.register("AssignedEngineer")}>
@@ -233,7 +228,7 @@ export function TicketForm({
               </>
             )}
           </label>
-          <label className="space-y-2">
+          <label className="flex flex-col gap-1.5">
             <span className="text-sm font-medium text-fg-2">Assisted by</span>
             <Input {...form.register("AssistedBy")} placeholder="ENG-02, ENG-03" />
           </label>
@@ -243,7 +238,7 @@ export function TicketForm({
         {Object.keys(form.formState.errors).length ? (
           <p className="text-sm text-negative">Please complete all required ticket fields.</p>
         ) : null}
-        <div className="flex justify-end">
+        <div className="flex justify-end border-t border-line pt-4">
           <Button disabled={form.formState.isSubmitting}>
             <Save className="size-4" />
             {form.formState.isSubmitting ? "Saving..." : "Save ticket"}
@@ -251,7 +246,7 @@ export function TicketForm({
         </div>
       </div>
       <aside className="space-y-4">
-        <div className="rounded-lg border border-line bg-surface p-4">
+        <div className="rounded-xl border border-line bg-surface p-4">
           <h3 className="font-medium text-fg">Machine context</h3>
           {selectedMachine ? (
             <dl className="mt-3 space-y-2 text-sm">

@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { PageHeader } from "@/components/page";
 import { BackButton } from "@/components/back-button";
 import { TicketForm } from "@/components/ticket-form";
 import { getTicket } from "@/lib/data";
@@ -23,13 +24,7 @@ export default async function EditTicketPage({ params }: { params: Promise<{ tic
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight text-fg">Edit Ticket</h1>
-          <p className="text-sm text-fg-3">{ticket.TicketTitle}</p>
-        </div>
-        <BackButton fallback={`/tickets/${ticket.TicketID}`} />
-      </div>
+      <PageHeader title="Edit Ticket" description={<>{ticket.TicketTitle}</>} actions={<BackButton fallback={`/tickets/${ticket.TicketID}`} />} />
       <TicketForm customers={customers} machines={machines} engineers={engineers} ticket={ticket} canAssign={isAdmin(session?.user.role)} />
     </div>
   );
